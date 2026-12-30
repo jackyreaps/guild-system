@@ -402,9 +402,11 @@
       "status": "planned",
       "resileos": [
         "commitment.py",
+        "gen_contracts.py",
+        "contracts.py",
         "docs/320-titanos/ledger-schema.md"
       ],
-      "notes": "Maps verified HadesSkillSequence clears to CostumeStylePack and render_tier unlocks, capped by commitment-tier render_tier_cap. Planned commitment.py is not present at the pinned commit."
+      "notes": "Canonical CREST_MAP source for Resileos gen_contracts.py / contracts.py: chiron_verified -> 2d_articulated, guild_cleared -> 25d_physics, guild_master -> 3d_high_fidelity. Maps verified HadesSkillSequence clears to CostumeStylePack and render_tier unlocks, still capped by commitment-tier render_tier_cap in schemas/tier-quotas.md. Planned commitment.py, gen_contracts.py, and contracts.py are not present at the pinned commit."
     },
     {
       "path": "schemas/log-retention.md",
@@ -451,7 +453,7 @@
         "commitment.py",
         "docs/320-titanos/ledger-schema.md"
       ],
-      "notes": "Single source of truth for Visitor/Companion/Specialist/Architect utilization quotas. Planned commitment.py is not present at the pinned commit."
+      "notes": "Single source of truth for Visitor/Companion/Specialist/Architect utilization quotas, including render_tier_cap that still bounds CREST_MAP render_tier unlocks from schemas/crest-unlocks.md. Planned commitment.py is not present at the pinned commit."
     },
     {
       "path": "schemas/verifiable-creator-metrics.md",
