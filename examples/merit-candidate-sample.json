@@ -1,0 +1,24 @@
+{
+  "candidate_version": 1,
+  "issuer_guild": "demo",
+  "issuer_moniker": "alice",
+  "beneficiary_guild": "demo",
+  "beneficiary_moniker": "bob",
+  "artifact_ref": "world:audits/demo-training-loop:v1:9f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
+  "artifact_hash": "9f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
+  "verification_evidence": {
+    "method": "independent_rerun",
+    "log_ref": "world:logs/demo-training-loop-rerun:v1:1a3b5c7d9e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b",
+    "log_hash": "1a3b5c7d9e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b"
+  },
+  "score": 21,
+  "six_dimension_score": {
+    "verification_strength": 5,
+    "novelty": 3,
+    "difficulty": 4,
+    "downstream_use": 2,
+    "robustness": 4,
+    "teaching_value": 3
+  },
+  "status": "candidate"
+}

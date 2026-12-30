@@ -53,7 +53,7 @@
         "schemas/attestation.v1.json",
         "src/resileos/answer/guild.py"
       ],
-      "notes": "Merit award policy maps to the Resileos ledger and merit candidate path. Event names and attestation shape still differ; signed GS-CHR-009 attestations are not what Resileos schemas/attestation.v1.json currently describes (PR 2)."
+      "notes": "Merit award policy maps to the Resileos ledger and merit candidate path. Guild System now separates unsigned candidates (schemas/merit-candidate.v1.json) from signed attestations (schemas/attestation.v1.json). Resileos still emits candidates as schemas/attestation.v1.json at the pinned commit."
     },
     {
       "path": "charters/GS-CHR-003-currency-annex.md",
@@ -106,7 +106,7 @@
         "docs/320-titanos/guild-infra-program.md",
         "docs/320-titanos/guild-merit.md"
       ],
-      "notes": "Guild ID charset now matches Resileos ^[a-z0-9_]{1,64}$. Structural collision remains: this Protocol's signed attestation is not the unsigned candidate schema at Resileos schemas/attestation.v1.json. Tracked for PR 2. Phase C export is still listed as future work in RS-INF-001."
+      "notes": "Guild ID charset matches Resileos ^[a-z0-9_]{1,64}$. Guild System keeps schemas/attestation.v1.json as the signed Ed25519 + RFC 8785 JCS attestation and publishes unsigned candidates as schemas/merit-candidate.v1.json. Resileos schemas/attestation.v1.json is still the unsigned candidate record at the pinned commit. Phase C export remains future work in RS-INF-001."
     },
     {
       "path": "charters/GS-CHR-010-local-charter-template.md",
@@ -215,13 +215,13 @@
     },
     {
       "path": "operations/GS-OPS-011-resileos-merit.md",
-      "status": "aligned",
+      "status": "drifted",
       "resileos": [
         "docs/320-titanos/guild-merit.md",
         "schemas/attestation.v1.json",
         "src/resileos/ui/worker_tools.py"
       ],
-      "notes": "Board completion emitting a merit candidate and a credit earn matches Resileos guild-merit.md. Path corrected to docs/320-titanos/guild-merit.md. Signed attestation remains a later guild-process step and is the PR 2 schema collision."
+      "notes": "Board completion emitting a merit candidate and a credit earn matches Resileos guild-merit.md. Guild System now names the unsigned candidate schemas/merit-candidate.v1.json and the signed export schemas/attestation.v1.json. Resileos still publishes the candidate as schemas/attestation.v1.json at the pinned commit."
     },
     {
       "path": "matrices/GS-MTX-001-adversarial-legality.md",
@@ -314,7 +314,7 @@
         "docs/320-titanos/guild-titles-valor.md",
         "schemas/attestation.v1.json"
       ],
-      "notes": "Interface table still expects meta.frame_profile and GS-CHR-009 attestation storage. Pinned ledger schema omits frame_profile. Resileos schemas/attestation.v1.json is an unsigned candidate record, not the signed Guild System attestation. Collision tracked for PR 2."
+      "notes": "Interface table still expects meta.frame_profile and GS-CHR-009 attestation storage. Pinned ledger schema omits frame_profile. Guild System now distinguishes schemas/merit-candidate.v1.json from signed schemas/attestation.v1.json. Resileos schemas/attestation.v1.json remains the unsigned candidate record at the pinned commit."
     },
     {
       "path": "schemas/attestation.v1.json",
@@ -323,7 +323,33 @@
         "schemas/attestation.v1.json",
         "docs/320-titanos/guild-merit.md"
       ],
-      "notes": "PR 1 updates issuer_guild to ^[a-z0-9_]{1,64}$. Structural collision with Resileos schemas/attestation.v1.json remains: Guild System schema is the signed GS-CHR-009 attestation; Resileos schema is an unsigned complete_and_credit candidate. Reconcile in PR 2."
+      "notes": "Guild System schemas/attestation.v1.json is the signed GS-CHR-009 attestation: Ed25519, RFC 8785 JCS over doc minus signature, signing_key_id referencing schemas/registry/. The filename collision with Resileos schemas/attestation.v1.json remains until Resileos renames its unsigned candidate schema to merit-candidate.v1 and adopts this signed envelope."
+    },
+    {
+      "path": "schemas/merit-candidate.v1.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json",
+        "docs/320-titanos/guild-merit.md",
+        "src/resileos/ui/worker_tools.py"
+      ],
+      "notes": "Unsigned runtime candidate record. Tightens the pinned Resileos candidate: issuer_guild matches ^[a-z0-9_]{1,64}$, beneficiary identity is distinct, artifact_ref is non-empty, and verification_evidence is structured. Resileos still names this record schemas/attestation.v1.json and uses a string verification_evidence plus a looser issuer_guild."
+    },
+    {
+      "path": "schemas/signing-key-registry.v1.json",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Schema for published Ed25519 signing keys referenced by attestation signing_key_id. Resileos has no equivalent registry schema at the pinned commit."
+    },
+    {
+      "path": "schemas/registry/signing-keys.v1.json",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Demo registry instance for signing_key_id demo_alice_signing. Resileos does not yet publish a signing-key registry at the pinned commit."
     },
     {
       "path": "schemas/local-charter.checklist.json",
@@ -340,7 +366,15 @@
       "resileos": [
         "schemas/attestation.v1.json"
       ],
-      "notes": "Valid against the Guild System signed attestation schema. It is not a valid instance of Resileos schemas/attestation.v1.json. Collision tracked for PR 2."
+      "notes": "Valid signed Ed25519 + RFC 8785 JCS attestation against Guild System schemas/attestation.v1.json. It is not a valid instance of the pinned Resileos unsigned candidate schema."
+    },
+    {
+      "path": "examples/merit-candidate-sample.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json"
+      ],
+      "notes": "Valid against Guild System schemas/merit-candidate.v1.json. The pinned Resileos candidate schema uses the attestation.v1.json filename and a looser field set."
     },
     {
       "path": "examples/local-charter-stub.md",

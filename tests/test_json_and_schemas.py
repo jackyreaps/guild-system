@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator
 
 from tests.conftest import (
     EXAMPLES_DIR,
+    REGISTRY_DIR,
     ROOT,
     iter_json_files,
     iter_schema_files,
@@ -35,6 +36,7 @@ def test_schemas_are_valid_draft_2020_12() -> None:
 def test_json_examples_validate_against_schemas() -> None:
     mapping = {
         EXAMPLES_DIR / "attestation-sample.json": ROOT / "schemas" / "attestation.v1.json",
+        EXAMPLES_DIR / "merit-candidate-sample.json": ROOT / "schemas" / "merit-candidate.v1.json",
     }
     json_examples = sorted(EXAMPLES_DIR.glob("*.json"))
     assert json_examples, "expected examples/*.json"
@@ -51,6 +53,14 @@ def test_json_examples_validate_against_schemas() -> None:
             f"{example_path.relative_to(ROOT)} failed {schema_path.relative_to(ROOT)}: "
             + "; ".join(error.message for error in errors)
         )
+
+
+def test_signing_key_registry_validates() -> None:
+    schema = load_json(ROOT / "schemas" / "signing-key-registry.v1.json")
+    instance = load_json(REGISTRY_DIR / "signing-keys.v1.json")
+    validator = Draft202012Validator(schema)
+    errors = sorted(validator.iter_errors(instance), key=lambda err: list(err.path))
+    assert not errors, "; ".join(error.message for error in errors)
 
 
 def test_markdown_charter_example_guild_id_matches_schema() -> None:

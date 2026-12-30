@@ -13,6 +13,7 @@ POLICY_DIRS = (
     "reference",
 )
 SCHEMA_DIR = ROOT / "schemas"
+REGISTRY_DIR = SCHEMA_DIR / "registry"
 EXAMPLES_DIR = ROOT / "examples"
 INDEX_PATH = ROOT / "INDEX.md"
 CROSS_REPO_MAP_PATH = ROOT / "cross-repo-map.json"
@@ -32,6 +33,7 @@ def load_json(path: Path) -> object:
 
 def iter_json_files() -> list[Path]:
     files = sorted(SCHEMA_DIR.glob("*.json"))
+    files.extend(sorted(REGISTRY_DIR.glob("*.json")))
     files.extend(sorted(EXAMPLES_DIR.glob("*.json")))
     files.append(CROSS_REPO_MAP_PATH)
     return files
@@ -50,6 +52,9 @@ def tracked_policy_schema_example_files() -> list[str]:
     for path in sorted(SCHEMA_DIR.glob("*")):
         if path.is_file():
             paths.append(path.relative_to(ROOT).as_posix())
+    for path in sorted(REGISTRY_DIR.glob("*")):
+        if path.is_file():
+            paths.append(path.relative_to(ROOT).as_posix())
     for path in sorted(EXAMPLES_DIR.glob("*")):
         if path.is_file():
             paths.append(path.relative_to(ROOT).as_posix())
@@ -62,4 +67,7 @@ def index_listed_docs() -> list[str]:
         for path in sorted((ROOT / directory).glob("*")):
             if path.is_file():
                 listed.append(path.relative_to(ROOT).as_posix())
+    for path in sorted(REGISTRY_DIR.glob("*")):
+        if path.is_file():
+            listed.append(path.relative_to(ROOT).as_posix())
     return listed

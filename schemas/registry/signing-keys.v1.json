@@ -1,0 +1,13 @@
+{
+  "registry_version": 1,
+  "keys": [
+    {
+      "signing_key_id": "demo_alice_signing",
+      "algorithm": "Ed25519",
+      "public_key": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc=",
+      "issuer_guild": "demo",
+      "issuer_moniker": "alice",
+      "status": "active"
+    }
+  ]
+}
