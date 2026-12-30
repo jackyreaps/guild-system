@@ -139,6 +139,16 @@
       "notes": "Portfolio bridge matches RS-INF-003 ranks and RS-INF-004 titles/valor. Runtime stores evidence; network bodies grant representation."
     },
     {
+      "path": "charters/compute-fairness.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Zero pay-to-win on truth: LEARNED_STRUCTURAL promotion, conflicts_with_core_facts(), and checkpoint_hash verification must be identical across tiers. Planned compute_gate.py and commitment.py surfaces are not present at the pinned commit."
+    },
+    {
       "path": "operations/GS-OPS-001-first-24-hours.md",
       "status": "policy_only",
       "resileos": [],
@@ -222,6 +232,16 @@
         "src/resileos/ui/worker_tools.py"
       ],
       "notes": "Board completion emitting a merit candidate and a credit earn matches Resileos guild-merit.md. Guild System now names the unsigned candidate schemas/merit-candidate.v1.json and the signed export schemas/attestation.v1.json. Resileos still publishes the candidate as schemas/attestation.v1.json at the pinned commit."
+    },
+    {
+      "path": "operations/rs-inf-002-ledger-schema.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "party_orchestrator.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Guild-side guild_ledger.json Soul-state contract (soul_id, chain_head, crests, metrics) read by planned compute_gate.py and party_orchestrator.py. Pinned RS-INF-002 remains a Merit/Credits sidecar; chain-break rejection (409 chain_invalid) is not implemented at the pinned commit."
     },
     {
       "path": "matrices/GS-MTX-001-adversarial-legality.md",
@@ -359,6 +379,80 @@
         "docs/320-titanos/guild-classes-board.md"
       ],
       "notes": "guild_id now matches Resileos ^[a-z0-9_]{1,64}$. Resileos has no equivalent local-charter checklist schema at the pinned commit. frame_profile fields are named in persona-store.md but not stored by that path."
+    },
+    {
+      "path": "schemas/achievements.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "src/resileos/security/rslz_snapshot.py"
+      ],
+      "notes": "Crest definitions, Hades skill clear mappings, and rescission rules. Resileos is expected to evaluate crests from .rslz and mirror accepted crests; the pinned commit has rslz snapshot support but no crest contract."
+    },
+    {
+      "path": "schemas/crest-unlocks.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Maps verified HadesSkillSequence clears to CostumeStylePack and render_tier unlocks, capped by commitment-tier render_tier_cap. Planned commitment.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/log-retention.md",
+      "status": "planned",
+      "resileos": [
+        "src/resileos/security/rslz_snapshot.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "7-day local log retention, permanent synced checkpoints and crests, and .rslz/quarantine/ rules. Pinned Resileos has rslz snapshot support and does not yet implement this retention and quarantine contract."
+    },
+    {
+      "path": "schemas/party-charter.md",
+      "status": "planned",
+      "resileos": [
+        "party_orchestrator.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Least-privilege multi-Soul party rules: narrow charters, zero cross-Soul permission grants, and taint propagation. Planned party_orchestrator.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/save-format.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "party_orchestrator.py",
+        "src/resileos/security/rslz_snapshot.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "guild_ledger.json mirror fields, .rslz chain relationship, batch-push payload, and chain-break recovery. Planned compute_gate.py and party_orchestrator.py are not present at the pinned commit."
+    },
+    {
+      "path": "schemas/step-costs.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "compute_gate.py"
+      ],
+      "notes": "STEP_COSTS table for state-step deduction. Planned commitment.py and compute_gate.py are not present at the pinned commit."
+    },
+    {
+      "path": "schemas/tier-quotas.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Single source of truth for Visitor/Companion/Specialist/Architect utilization quotas. Planned commitment.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/verifiable-creator-metrics.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Locks VerifiableCreatorMetrics to verified_quest_clears, fork_remix_count, and structural_integrity_score, with writer and anti-gaming rules. Pinned Resileos does not publish this metrics contract."
     },
     {
       "path": "examples/attestation-sample.json",

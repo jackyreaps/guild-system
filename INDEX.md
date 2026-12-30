@@ -37,6 +37,7 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | GS-CHR-010 | Local Guild Charter Template | Draft | No | `charters/GS-CHR-010-local-charter-template.md` |
 | GS-CHR-011 | Identity and Alias Protocol | Draft | No | `charters/GS-CHR-011-identity-alias.md` |
 | GS-CHR-012 | Structural Models for Scale — Convocation, Imperium, and Sovereignty | Draft | No | `charters/GS-CHR-012-structural-models-scale.md` |
+| — | Compute Fairness — Zero Pay-to-Win on Truth | Draft | No | `charters/compute-fairness.md` |
 
 ## Operations (OPS)
 
@@ -53,6 +54,7 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | GS-OPS-009 | Emergency Liquidity and Mutual Credit Protocol | Draft | No | `operations/GS-OPS-009-emergency-liquidity-mutual-credit.md` |
 | GS-OPS-010 | Tiered Closed-Loop Unit Hierarchy | Draft | No | `operations/GS-OPS-010-tiered-closed-loop-hierarchy.md` |
 | GS-OPS-011 | Resileos Board Completion as Merit and Credit | Draft | No | `operations/GS-OPS-011-resileos-merit.md` |
+| RS-INF-002 (Guild contract) | `guild_ledger.json` Data Contract | Draft | No | `operations/rs-inf-002-ledger-schema.md` |
 
 ## Matrices (MTX)
 
@@ -86,6 +88,21 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry | GS-CHR-009 §3.1.1 |
 | `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1 |
 | `schemas/local-charter.checklist.json` | Local Guild Charter required and optional sections | GS-CHR-010 §2 |
+
+## Policy schemas (Markdown)
+
+These Markdown schema documents specify contracts that Resileos reads. They are drafts and are distinct from the machine-readable JSON schemas above.
+
+| Title | Status | Ratified | File |
+|---|---|---|---|
+| Commitment Tier Utilization Quotas | Draft | No | `schemas/tier-quotas.md` |
+| State Step Costs | Draft | No | `schemas/step-costs.md` |
+| Verifiable Creator Metrics | Draft | No | `schemas/verifiable-creator-metrics.md` |
+| Least-Privilege Multi-Soul Party Charter | Draft | No | `schemas/party-charter.md` |
+| Crest Unlocks — Costume and Render Tier | Draft | No | `schemas/crest-unlocks.md` |
+| Guild Master Crests and Achievements | Draft | No | `schemas/achievements.md` |
+| Save Format — `guild_ledger.json` and `.rslz` | Draft | No | `schemas/save-format.md` |
+| Log and Checkpoint Retention | Draft | No | `schemas/log-retention.md` |
 
 ## Worked examples
 
