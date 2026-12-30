@@ -1,0 +1,482 @@
+{
+  "guild_system_repo": "jackyreaps/guild-system",
+  "resileos_repo": "jackyreaps/Resileos-QAI",
+  "resileos_commit": "cf18f2dacb428f104cddea0f89d9284cc79a8872",
+  "status_values": {
+    "aligned": "Guild System file and the pinned Resileos counterpart describe the same contract.",
+    "drifted": "A known gap remains between this file and the pinned Resileos counterpart.",
+    "planned": "Guild System requires a runtime surface that Resileos has not implemented at the pinned commit.",
+    "policy_only": "No Resileos runtime contract is expected."
+  },
+  "files": [
+    {
+      "path": "foundation/GS-FND-001-founding-signal.md",
+      "status": "policy_only",
+      "resileos": [
+        "docs/320-titanos/guild-classes-board.md",
+        "docs/320-titanos/guild-titles-valor.md"
+      ],
+      "notes": "Public signal. Rank and title pointers match RS-INF-003 and RS-INF-004; no runtime schema contract."
+    },
+    {
+      "path": "foundation/GS-FND-002-compact.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/guild-infra-program.md",
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-classes-board.md"
+      ],
+      "notes": "Compact runtime notes cite RS-INF-001/002/003. Pinned ledger schema is a short Merit/Credits sidecar and does not yet publish meta.frame_profile. RS-INF-001 section numbers in this Compact are thinner than the original program outline."
+    },
+    {
+      "path": "foundation/GS-FND-003-foundation-layer.md",
+      "status": "aligned",
+      "resileos": [
+        "docs/320-titanos/guild-infra-program.md",
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-classes-board.md"
+      ],
+      "notes": "Reader map now points at the live RS-INF-001/002/003 documents. Frame-profile fields remain specified on the Guild System side as RS-INF-002."
+    },
+    {
+      "path": "charters/GS-CHR-001-hostile-state-resilience.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Legal and operational resilience charter. No Resileos runtime contract."
+    },
+    {
+      "path": "charters/GS-CHR-002-merit-protocol.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md",
+        "schemas/attestation.v1.json",
+        "src/resileos/answer/guild.py"
+      ],
+      "notes": "Merit award policy maps to the Resileos ledger and merit candidate path. Guild System now separates unsigned candidates (schemas/merit-candidate.v1.json) from signed attestations (schemas/attestation.v1.json). Resileos still emits candidates as schemas/attestation.v1.json at the pinned commit."
+    },
+    {
+      "path": "charters/GS-CHR-003-currency-annex.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Non-convertibility matches Resileos API discipline. Named conversion endpoints and some ledger event names in this annex are policy requirements; the pinned ledger schema lists a shorter allowed/forbidden API set."
+    },
+    {
+      "path": "charters/GS-CHR-004-civic-substitution.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Civic provision and tax annex policy. No Resileos runtime contract."
+    },
+    {
+      "path": "charters/GS-CHR-005-branch-guardrails.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Drift detection cites meta.frame_profile in RS-INF-002. The pinned ledger schema does not yet document those fields."
+    },
+    {
+      "path": "charters/GS-CHR-006-juridical-chamber.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Chamber, Defense Fund, and demand determination. Resileos infra program lists Chamber as out of scope."
+    },
+    {
+      "path": "charters/GS-CHR-007-dispute-resolution.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Cross-guild dispute process. No Resileos runtime contract."
+    },
+    {
+      "path": "charters/GS-CHR-008-fork-secession.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Fork evidence is stored at meta.frame_profile per RS-INF-002. The pinned ledger schema does not yet document frame_profile."
+    },
+    {
+      "path": "charters/GS-CHR-009-interoperability.md",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json",
+        "docs/320-titanos/guild-infra-program.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Guild ID charset matches Resileos ^[a-z0-9_]{1,64}$. Guild System keeps schemas/attestation.v1.json as the signed Ed25519 + RFC 8785 JCS attestation and publishes unsigned candidates as schemas/merit-candidate.v1.json. Resileos schemas/attestation.v1.json is still the unsigned candidate record at the pinned commit. Phase C export remains future work in RS-INF-001."
+    },
+    {
+      "path": "charters/GS-CHR-010-local-charter-template.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-classes-board.md",
+        "docs/320-titanos/guild-titles-valor.md",
+        "docs/320-titanos/persona-store.md"
+      ],
+      "notes": "Guild ID rule now matches Resileos a-z0-9_. Rank/title recording matches RS-INF-003/004. Founding orientation and shear fields still cite meta.frame_profile, which the pinned ledger schema does not publish. RS-INF-001 no longer has a \u00a72.1 charter-hosting clause."
+    },
+    {
+      "path": "charters/GS-CHR-011-identity-alias.md",
+      "status": "drifted",
+      "resileos": [
+        "src/resileos/answer/guild.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Moniker slug remains [a-z0-9-]+ in this Protocol. Resileos runtime IDs, including monikers, use ^[a-z0-9_]{1,64}$. Guild ID charset is aligned; moniker charset is not. ZKP identity_provider remains unimplemented."
+    },
+    {
+      "path": "charters/GS-CHR-012-structural-models-scale.md",
+      "status": "aligned",
+      "resileos": [
+        "docs/320-titanos/guild-classes-board.md",
+        "docs/320-titanos/guild-titles-valor.md",
+        "docs/320-titanos/guild-infra-program.md"
+      ],
+      "notes": "Portfolio bridge matches RS-INF-003 ranks and RS-INF-004 titles/valor. Runtime stores evidence; network bodies grant representation."
+    },
+    {
+      "path": "charters/compute-fairness.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Zero pay-to-win on truth: LEARNED_STRUCTURAL promotion, conflicts_with_core_facts(), and checkpoint_hash verification must be identical across tiers. Planned compute_gate.py and commitment.py surfaces are not present at the pinned commit."
+    },
+    {
+      "path": "operations/GS-OPS-001-first-24-hours.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Emergency protocol. No Resileos runtime contract."
+    },
+    {
+      "path": "operations/GS-OPS-002-duress-key-revocation.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Requires a ledger revoke event. Pinned RS-INF-002 documents merit/credit events and does not yet list revoke."
+    },
+    {
+      "path": "operations/GS-OPS-003-distribution-mirroring.md",
+      "status": "aligned",
+      "resileos": [
+        "docs/320-titanos/guild-infra-program.md",
+        "docs/320-titanos/world-building.md"
+      ],
+      "notes": "Artifact publication uses the world: namespace described in RS-INF-001."
+    },
+    {
+      "path": "operations/GS-OPS-004-compute-treasury.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Credits burn and compute allocation are policy events. Pinned ledger schema records credit grant/burn at a coarser grain and does not list compute_pool_draw or compute_advance_issued."
+    },
+    {
+      "path": "operations/GS-OPS-005-structural-insulation.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Entity and disclosure architecture. No Resileos runtime contract."
+    },
+    {
+      "path": "operations/GS-OPS-006-financial-resilience.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Reserve distribution policy. No Resileos runtime contract."
+    },
+    {
+      "path": "operations/GS-OPS-007-modular-proxy.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Corporate tiering policy. No Resileos runtime contract."
+    },
+    {
+      "path": "operations/GS-OPS-008-treasury-asset-allocation.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Treasury events and conversion prohibitions cite RS-INF-002. Pinned schema forbids Merit/Credits exchange but does not enumerate the treasury event names used here."
+    },
+    {
+      "path": "operations/GS-OPS-009-emergency-liquidity-mutual-credit.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Mutual credit is acknowledged in Resileos guild-merit.md. Named advance_* and compute_* ledger events are not in the pinned ledger schema."
+    },
+    {
+      "path": "operations/GS-OPS-010-tiered-closed-loop-hierarchy.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "hub_consolidate is a policy ledger event. Pinned RS-INF-002 does not yet list it."
+    },
+    {
+      "path": "operations/GS-OPS-011-resileos-merit.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/guild-merit.md",
+        "schemas/attestation.v1.json",
+        "src/resileos/ui/worker_tools.py"
+      ],
+      "notes": "Board completion emitting a merit candidate and a credit earn matches Resileos guild-merit.md. Guild System now names the unsigned candidate schemas/merit-candidate.v1.json and the signed export schemas/attestation.v1.json. Resileos still publishes the candidate as schemas/attestation.v1.json at the pinned commit."
+    },
+    {
+      "path": "operations/rs-inf-002-ledger-schema.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "party_orchestrator.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Guild-side guild_ledger.json Soul-state contract (soul_id, chain_head, crests, metrics) read by planned compute_gate.py and party_orchestrator.py. Pinned RS-INF-002 remains a Merit/Credits sidecar; chain-break rejection (409 chain_invalid) is not implemented at the pinned commit."
+    },
+    {
+      "path": "matrices/GS-MTX-001-adversarial-legality.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Threat and legality matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "matrices/GS-MTX-002-jurisdictional-compliance.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Jurisdictional compliance matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "matrices/GS-MTX-003-merit-anti-gaming.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Non-transferability matches the ledger contract. The pinned schema is a balance sidecar, not a full anti-gaming event schema."
+    },
+    {
+      "path": "matrices/GS-MTX-004-merit-commensuration.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Claim labels are attributed to RS-INF-002 meta.frame_profile. The pinned ledger schema does not publish claim labels."
+    },
+    {
+      "path": "matrices/GS-MTX-005-credit-exposure.md",
+      "status": "aligned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Credit exposure rules match Resileos non-convertibility and prohibited transfer/redeem/convert endpoints."
+    },
+    {
+      "path": "matrices/GS-MTX-006-civic-substitution.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Civic substitution matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "matrices/GS-MTX-007-drift.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Drift pattern matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "matrices/GS-MTX-008-idea-protection.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Idea protection matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "matrices/GS-MTX-009-learning-incentive.md",
+      "status": "aligned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Learning incentives settle on the Merit/Credits ledger described by RS-INF-002."
+    },
+    {
+      "path": "matrices/GS-MTX-010-counterparty-insulation.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Counterparty insulation matrix. No Resileos runtime contract."
+    },
+    {
+      "path": "reference/GS-REF-001-threat-analysis.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Threat analysis reference. No Resileos runtime contract."
+    },
+    {
+      "path": "reference/GS-REF-002-write-up-template.md",
+      "status": "policy_only",
+      "resileos": [],
+      "notes": "Write-up template. No Resileos runtime contract."
+    },
+    {
+      "path": "reference/GS-REF-003-runtime-interface.md",
+      "status": "drifted",
+      "resileos": [
+        "docs/320-titanos/guild-infra-program.md",
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-classes-board.md",
+        "docs/320-titanos/guild-titles-valor.md",
+        "schemas/attestation.v1.json"
+      ],
+      "notes": "Interface table still expects meta.frame_profile and GS-CHR-009 attestation storage. Pinned ledger schema omits frame_profile. Guild System now distinguishes schemas/merit-candidate.v1.json from signed schemas/attestation.v1.json. Resileos schemas/attestation.v1.json remains the unsigned candidate record at the pinned commit."
+    },
+    {
+      "path": "schemas/attestation.v1.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Guild System schemas/attestation.v1.json is the signed GS-CHR-009 attestation: Ed25519, RFC 8785 JCS over doc minus signature, signing_key_id referencing schemas/registry/. The filename collision with Resileos schemas/attestation.v1.json remains until Resileos renames its unsigned candidate schema to merit-candidate.v1 and adopts this signed envelope."
+    },
+    {
+      "path": "schemas/merit-candidate.v1.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json",
+        "docs/320-titanos/guild-merit.md",
+        "src/resileos/ui/worker_tools.py"
+      ],
+      "notes": "Unsigned runtime candidate record. Tightens the pinned Resileos candidate: issuer_guild matches ^[a-z0-9_]{1,64}$, beneficiary identity is distinct, artifact_ref is non-empty, and verification_evidence is structured. Resileos still names this record schemas/attestation.v1.json and uses a string verification_evidence plus a looser issuer_guild."
+    },
+    {
+      "path": "schemas/signing-key-registry.v1.json",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Schema for published Ed25519 signing keys referenced by attestation signing_key_id. Resileos has no equivalent registry schema at the pinned commit."
+    },
+    {
+      "path": "schemas/registry/signing-keys.v1.json",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Demo registry instance for signing_key_id demo_alice_signing. Resileos does not yet publish a signing-key registry at the pinned commit."
+    },
+    {
+      "path": "schemas/local-charter.checklist.json",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/persona-store.md",
+        "docs/320-titanos/guild-classes-board.md"
+      ],
+      "notes": "guild_id now matches Resileos ^[a-z0-9_]{1,64}$. Resileos has no equivalent local-charter checklist schema at the pinned commit. frame_profile fields are named in persona-store.md but not stored by that path."
+    },
+    {
+      "path": "schemas/achievements.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "src/resileos/security/rslz_snapshot.py"
+      ],
+      "notes": "Crest definitions, Hades skill clear mappings, and rescission rules. Resileos is expected to evaluate crests from .rslz and mirror accepted crests; the pinned commit has rslz snapshot support but no crest contract."
+    },
+    {
+      "path": "schemas/crest-unlocks.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Maps verified HadesSkillSequence clears to CostumeStylePack and render_tier unlocks, capped by commitment-tier render_tier_cap. Planned commitment.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/log-retention.md",
+      "status": "planned",
+      "resileos": [
+        "src/resileos/security/rslz_snapshot.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "7-day local log retention, permanent synced checkpoints and crests, and .rslz/quarantine/ rules. Pinned Resileos has rslz snapshot support and does not yet implement this retention and quarantine contract."
+    },
+    {
+      "path": "schemas/party-charter.md",
+      "status": "planned",
+      "resileos": [
+        "party_orchestrator.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Least-privilege multi-Soul party rules: narrow charters, zero cross-Soul permission grants, and taint propagation. Planned party_orchestrator.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/save-format.md",
+      "status": "planned",
+      "resileos": [
+        "compute_gate.py",
+        "party_orchestrator.py",
+        "src/resileos/security/rslz_snapshot.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "guild_ledger.json mirror fields, .rslz chain relationship, batch-push payload, and chain-break recovery. Planned compute_gate.py and party_orchestrator.py are not present at the pinned commit."
+    },
+    {
+      "path": "schemas/step-costs.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "compute_gate.py"
+      ],
+      "notes": "STEP_COSTS table for state-step deduction. Planned commitment.py and compute_gate.py are not present at the pinned commit."
+    },
+    {
+      "path": "schemas/tier-quotas.md",
+      "status": "planned",
+      "resileos": [
+        "commitment.py",
+        "docs/320-titanos/ledger-schema.md"
+      ],
+      "notes": "Single source of truth for Visitor/Companion/Specialist/Architect utilization quotas. Planned commitment.py is not present at the pinned commit."
+    },
+    {
+      "path": "schemas/verifiable-creator-metrics.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/ledger-schema.md",
+        "docs/320-titanos/guild-merit.md"
+      ],
+      "notes": "Locks VerifiableCreatorMetrics to verified_quest_clears, fork_remix_count, and structural_integrity_score, with writer and anti-gaming rules. Pinned Resileos does not publish this metrics contract."
+    },
+    {
+      "path": "examples/attestation-sample.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json"
+      ],
+      "notes": "Valid signed Ed25519 + RFC 8785 JCS attestation against Guild System schemas/attestation.v1.json. It is not a valid instance of the pinned Resileos unsigned candidate schema."
+    },
+    {
+      "path": "examples/merit-candidate-sample.json",
+      "status": "drifted",
+      "resileos": [
+        "schemas/attestation.v1.json"
+      ],
+      "notes": "Valid against Guild System schemas/merit-candidate.v1.json. The pinned Resileos candidate schema uses the attestation.v1.json filename and a looser field set."
+    },
+    {
+      "path": "examples/local-charter-stub.md",
+      "status": "planned",
+      "resileos": [
+        "docs/320-titanos/persona-store.md"
+      ],
+      "notes": "Illustrative Local Guild Charter. guild_id demo matches the underscore identifier rule. No Resileos checklist validator consumes this stub at the pinned commit."
+    }
+  ]
+}

@@ -36,7 +36,7 @@ It is a reference document. It does not create obligations. It cites the documen
 
 - The **Compact** (GS-FND-002) — the binding rules Resileos implements.
 - The **charters** — the rules that constrain what a guild may do on the runtime.
-- The **schemas** — `schemas/attestation.v1.json` and `schemas/local-charter.checklist.json` — the machine-readable forms Resileos validates against.
+- The **schemas** — `schemas/merit-candidate.v1.json` for unsigned runtime candidates, `schemas/attestation.v1.json` for signed cross-guild attestations, `schemas/registry/` for Ed25519 signing keys referenced by `signing_key_id`, and `schemas/local-charter.checklist.json` — the machine-readable forms Resileos validates against.
 - The **frame profile fields** — `meta.frame_profile`, specified in RS-INF-002. These are the fields Resileos stores for founding orientation and shear detection. There is no separate frame-profile document; the specification lives in the ledger schema.
 - The **portfolio bridge rules** — GS-CHR-012 §12. These govern how ranks, titles, and valor records feed representation, and they are the rules Resileos must not exceed.
 
@@ -44,7 +44,7 @@ It is a reference document. It does not create obligations. It cites the documen
 
 - A **running hub** where a chartered guild can execute the day flow (RS-INF-001).
 - A **ledger** that stores Merit and Credits as decoupled balances (RS-INF-002).
-- An **attestation store** that holds signed attestations in the GS-CHR-009 format.
+- An **attestation store** that holds unsigned merit candidates and signed attestations in the GS-CHR-009 format.
 - A **namespace scheme** (`org:guild:*`, `world:*`, `user:*`) that keeps guild state, artifacts, and operator preferences separate.
 - A **rank and work board** (RS-INF-003) — local rank thresholds and work items that produce merit, credits, and optional title recommendations.
 - A **title and valor registry** (RS-INF-004) — earned titles and recorded valor events per moniker per guild.
@@ -59,7 +59,7 @@ It is a reference document. It does not create obligations. It cites the documen
 - Hold or move the Defense Fund. That is GS-CHR-006 §5.4.
 - Execute a legal fork. That is GS-CHR-008.
 - Implement ZKP identity verification as a mandatory gate. That is GS-CHR-011, and it is optional.
-- Convert Merit to Credits or Credits to external value. Prohibited by Compact Art. II and RS-INF-002 §7.2.
+- Convert Merit to Credits or Credits to external value. Prohibited by Compact Art. II and RS-INF-002.
 - Appoint a Council member, Senate seat, Steward, Princeps, or Sovereign. Portfolios are evidence; bodies decide (GS-CHR-012 §12.2).
 - Treat a rank name as a network office. A local rank named "steward" is not the Convocation Steward (GS-CHR-012 §12.2).
 

@@ -71,6 +71,6 @@ Different readers should start in different places.
 | GS-FND-001 | The public-facing signal this document maps |
 | GS-FND-002 | The binding document this document maps |
 | INDEX.md | The complete document inventory and dependency chain |
-| RS-INF-001 | Runtime implementation (planned) |
-| RS-INF-002 | Ledger data contract (planned) |
-| RS-INF-003 | Frame profile — founding orientation and shear detection (planned) |
+| RS-INF-001 | Runtime implementation (on Resileos main) |
+| RS-INF-002 | Ledger data contract, including `meta.frame_profile` (on Resileos main) |
+| RS-INF-003 | Ranks and work board (on Resileos main) |

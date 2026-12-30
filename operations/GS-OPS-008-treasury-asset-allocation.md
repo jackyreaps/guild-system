@@ -191,7 +191,7 @@ The same position is stated in GS-OPS-009 §7.
 None of the following are permitted, regardless of how they are characterized:
 
 - Conversion of Guild Credits to fiat, crypto, or any external store of value (Compact Article II).
-- Any endpoint, function, or workflow that converts credits to external value (RS-INF-002 §7.2).
+- Any endpoint, function, or workflow that converts credits to external value (RS-INF-002).
 - Any capital instrument that grants governance rights or conversion rights (this document §6.3).
 - Any digital asset holding that fails §7 conditions.
 - Any exchange event designed to defeat a lawful obligation or evade sanctions.
@@ -242,5 +242,5 @@ Individual counterparties, amounts, and account details are not published. They 
 | GS-OPS-006 §4, §5 | Distribution requirements and contingency pool |
 | GS-OPS-009 | Emergency liquidity, mutual credit, compute allocation |
 | GS-MTX-005 | Credit exposure — confirms credits remain internal |
-| RS-INF-002 §4 | Ledger events including `compute_pool_draw`, `compute_advance_issued` |
-| RS-INF-002 §7.2 | API prohibition of conversion endpoints |
+| RS-INF-002 | Ledger events including `compute_pool_draw`, `compute_advance_issued` |
+| RS-INF-002 | API prohibition of conversion endpoints |

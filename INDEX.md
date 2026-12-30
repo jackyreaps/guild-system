@@ -53,6 +53,7 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | GS-OPS-008 | Treasury and Asset Allocation Protocol | Draft | No | `operations/GS-OPS-008-treasury-asset-allocation.md` |
 | GS-OPS-009 | Emergency Liquidity and Mutual Credit Protocol | Draft | No | `operations/GS-OPS-009-emergency-liquidity-mutual-credit.md` |
 | GS-OPS-010 | Tiered Closed-Loop Unit Hierarchy | Draft | No | `operations/GS-OPS-010-tiered-closed-loop-hierarchy.md` |
+| GS-OPS-011 | Resileos Board Completion as Merit and Credit | Draft | No | `operations/GS-OPS-011-resileos-merit.md` |
 | RS-INF-002 (Guild contract) | `guild_ledger.json` Data Contract | Draft | No | `operations/rs-inf-002-ledger-schema.md` |
 
 ## Matrices (MTX)
@@ -82,7 +83,10 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 
 | File | Validates | Source document |
 |---|---|---|
-| `schemas/attestation.v1.json` | Cross-guild merit attestation | GS-CHR-009 §3 |
+| `schemas/attestation.v1.json` | Signed cross-guild merit attestation (Ed25519 + RFC 8785 JCS) | GS-CHR-009 §3 |
+| `schemas/merit-candidate.v1.json` | Unsigned runtime merit candidate | GS-OPS-011, GS-CHR-009 §3.1.2 |
+| `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry | GS-CHR-009 §3.1.1 |
+| `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1 |
 | `schemas/local-charter.checklist.json` | Local Guild Charter required and optional sections | GS-CHR-010 §2 |
 
 ## Policy schemas (Markdown)
@@ -104,7 +108,8 @@ These Markdown schema documents specify contracts that Resileos reads. They are 
 
 | File | Demonstrates |
 |---|---|
-| `examples/attestation-sample.json` | A filled attestation for `org:guild:demo` |
+| `examples/attestation-sample.json` | A filled signed attestation for `org:guild:demo` |
+| `examples/merit-candidate-sample.json` | An unsigned merit candidate for `org:guild:demo` |
 | `examples/local-charter-stub.md` | A minimal Local Guild Charter for `org:guild:demo` |
 
 ## External programs of record (not copied into this repo)
@@ -115,6 +120,7 @@ These Markdown schema documents specify contracts that Resileos reads. They are 
 | RS-INF-002 | Guild Ledger Schema | `Resileos-QAI/docs/320-titanos/ledger-schema.md` | On Resileos main |
 | RS-INF-003 | Ranks and Work Board | `Resileos-QAI/docs/320-titanos/guild-classes-board.md` | On Resileos main |
 | RS-INF-004 | Titles and Valor Portfolio | `Resileos-QAI/docs/320-titanos/guild-titles-valor.md` | On Resileos main |
+| — | Guild merit and credit | `Resileos-QAI/docs/320-titanos/guild-merit.md` | On Resileos main |
 
 These are the implementation program of record. They bind Resileos to this Compact. They do not amend it.
 
@@ -127,11 +133,11 @@ GS-FND-002 Compact
   → GS-CHR-002, GS-CHR-003, GS-CHR-004, GS-CHR-005, GS-CHR-006
   → GS-CHR-012 (structural model choice; depends on GS-CHR-010)
     → GS-OPS-001, GS-OPS-002, GS-OPS-005, GS-OPS-006, GS-OPS-007
-    → GS-OPS-008, GS-OPS-009, GS-OPS-010 (treasury, liquidity, unit tiers)
+    → GS-OPS-008, GS-OPS-009, GS-OPS-010, GS-OPS-011 (treasury, liquidity, unit tiers, Resileos merit)
       → GS-CHR-007, GS-CHR-008, GS-CHR-009, GS-CHR-010
         → Resileos Phase A, Phase B, Phase C
 ```
 
-**Resileos Phase C** is blocked on **ratified** GS-CHR-009. The file exists as a draft; it is not ratified. Phase C implementation may begin against the draft format, but attestation exports are not recognized across guilds until GS-CHR-009 is ratified.
+**Resileos Phase C** is blocked on **ratified** GS-CHR-009. The file exists as a draft; it is not ratified. Phase C implementation may begin against the draft format, but attestation exports are not recognized across guilds until GS-CHR-009 is ratified. Unsigned runtime candidates use `schemas/merit-candidate.v1.json`. Signed cross-guild attestations use `schemas/attestation.v1.json` with Ed25519 and RFC 8785 JCS.
 
 **Ranks, titles, and valor portfolios** are implemented in RS-INF-003 and RS-INF-004. They are runtime records, not authority. GS-CHR-012 §12 governs how they feed representation under whichever structural model the network has chosen.

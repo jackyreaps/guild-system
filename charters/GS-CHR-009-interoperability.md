@@ -18,7 +18,7 @@ The Protocol does not create a central authority. Recognition is peer-to-peer, s
 
 Chartered guilds operate independently. They publish artifacts, award merit, and attest to peer guilds on different schedules, under different charters, using their own ledgers. This Protocol defines what it means for one guild to recognize another's work — the format, the trust handshake, and the revocation rules.
 
-The Protocol is versioned. It is not a service. Any member of any guild can verify any attestation independently, given the artifact and the issuer's public key.
+The Protocol is versioned. It is not a service. Any member of any guild can verify any attestation independently, given the artifact and the issuer's published signing key identified by `signing_key_id`.
 
 ## 2. Artifact Standards
 
@@ -33,17 +33,19 @@ The `world:` prefix used in this Protocol and in §3 is illustrative. Any conten
 
 ## 3. The Attestation Export Format
 
-A merit attestation that crosses guild boundaries is a signed JSON document.
+A merit attestation that crosses guild boundaries is a signed JSON document. An unsigned runtime candidate is a different record. Candidates are defined by `schemas/merit-candidate.v1.json`. Signed attestations are defined by `schemas/attestation.v1.json`. A candidate becomes an attestation only after the guild process verifies it and signs it under this section.
 
-The canonical structure is defined by the JSON Schema at `schemas/attestation.v1.json`. A worked example is at `examples/attestation-sample.json`. The fields below describe the structure in prose; the schema is normative if the two diverge.
+The canonical signed structure is defined by the JSON Schema at `schemas/attestation.v1.json`. A worked example is at `examples/attestation-sample.json`. The fields below describe the structure in prose; the schema is normative if the two diverge.
 
 ```json
 {
   "attestation_version": 1,
-  "attestation_id": "att_<sha256-of-canonical-serialization>",
-  "issuer_guild": "<guild-slug>",
+  "attestation_id": "att_<sha256-of-jcs-without-id-and-signature>",
+  "issuer_guild": "<guild_id>",
   "issuer_moniker": "<moniker-slug>",
-  "issuer_public_key": "<base64-public-key>",
+  "signing_key_id": "<registry-key-id>",
+  "beneficiary_guild": "<guild_id>",
+  "beneficiary_moniker": "<moniker-slug>",
   "artifact_ref": "<content-addressed-reference>",
   "artifact_hash": "<sha256-hex>",
   "verification_evidence": {
@@ -60,23 +62,49 @@ The canonical structure is defined by the JSON Schema at `schemas/attestation.v1
     "teaching_value": 0
   },
   "issued_at": "<iso8601-timestamp>",
-  "signature": "<base64-signature>"
+  "signature_algorithm": "Ed25519",
+  "canonicalization": "rfc8785-jcs",
+  "signature": "<base64-ed25519-signature>"
 }
 ```
 
 ### 3.1 Field Semantics
 
 - **`attestation_version`.** Integer. Currently `1`. Incremented only on breaking format changes.
-- **`attestation_id`.** String matching `att_[a-f0-9]{64}`. The `att_` prefix followed by the SHA-256 of the canonical serialization of all fields except `attestation_id` and `signature`. This makes the ID self-verifying: any party can recompute it.
-- **`issuer_guild`, `issuer_moniker`.** Lowercase slugs matching `[a-z0-9-]+`.
-- **`issuer_public_key`.** Base64-encoded public key of the issuer's moniker keypair.
-- **`artifact_ref`.** Content-addressed reference to the attested artifact. The format is implementation-defined; the requirement is that resolving `artifact_ref` yields content whose hash matches `artifact_hash`.
+- **`attestation_id`.** String matching `att_[a-f0-9]{64}`. The `att_` prefix followed by the SHA-256 of the RFC 8785 JCS encoding of all fields except `attestation_id` and `signature`. This makes the ID self-verifying: any party can recompute it.
+- **`issuer_guild`.** Guild identifier matching `^[a-z0-9_]{1,64}$`.
+- **`issuer_moniker`.** Lowercase slug matching `[a-z0-9-]+`.
+- **`signing_key_id`.** Identifier matching `^[a-z0-9_]{1,64}$`. It names an Ed25519 public key published in `schemas/registry/`. The attestation does not embed an inline public key.
+- **`beneficiary_guild`, `beneficiary_moniker`.** Identity of the member who receives the attested merit. The beneficiary is distinct from the issuer: the pair `(beneficiary_guild, beneficiary_moniker)` is not equal to `(issuer_guild, issuer_moniker)`.
+- **`artifact_ref`.** Non-empty content-addressed reference to the attested artifact. The format is implementation-defined; the requirement is that resolving `artifact_ref` yields content whose hash matches `artifact_hash`.
 - **`artifact_hash`.** Lowercase hex SHA-256 of the artifact content.
 - **`verification_evidence.method`.** Enumeration. See §3.2 for the accepted values.
-- **`verification_evidence.log_ref`, `log_hash`.** Content-addressed reference to the verification log, and its SHA-256. The log must be retrievable; a verifier may re-run the verification from the log.
+- **`verification_evidence.log_ref`, `log_hash`.** Non-empty content-addressed reference to the verification log, and its SHA-256. The log must be retrievable; a verifier may re-run the verification from the log.
 - **`six_dimension_score`.** Six integers from 0 to 5, per GS-CHR-002 §4.
 - **`issued_at`.** ISO-8601 timestamp with timezone.
-- **`signature`.** Base64-encoded signature over the canonical serialization of all fields except `signature`.
+- **`signature_algorithm`.** Constant `Ed25519`.
+- **`canonicalization`.** Constant `rfc8785-jcs`.
+- **`signature`.** Non-empty standard base64 encoding of the 64-byte Ed25519 signature. Sixty-four raw bytes encode to 88 characters including padding.
+
+### 3.1.1 Signing specification
+
+The signature is computed as follows:
+
+```
+payload = jcs(doc - {signature})
+sig = ed25519_sign(private_key, payload)
+doc["signature"] = base64(sig)
+```
+
+`jcs` is RFC 8785 JSON Canonicalization Scheme. The payload is the JCS encoding of the document minus the `signature` field. The signature is not included in the signed payload. Verification resolves `signing_key_id` in `schemas/registry/`, confirms the registry entry is an active Ed25519 key for the issuer, and checks `signature` against that public key over the same JCS payload.
+
+### 3.1.2 Candidate-to-attestation lifecycle
+
+1. A runtime such as Resileos may emit an unsigned merit candidate conforming to `schemas/merit-candidate.v1.json`. The candidate names `issuer_guild`, `issuer_moniker`, a distinct beneficiary, a non-empty `artifact_ref`, structured `verification_evidence`, a `score`, and `status: "candidate"`.
+2. The guild process verifies the artifact and evidence. An unsigned candidate is not recognized across guilds.
+3. After verification, the guild process issues a signed attestation conforming to `schemas/attestation.v1.json`, using the Ed25519 + RFC 8785 JCS envelope in §3.1.1.
+
+A document that validates as a merit candidate does not validate as a signed attestation.
 
 ### 3.2 The `method` Enumeration
 
@@ -104,19 +132,20 @@ Given only the attestation and public resources:
 
 1. The `artifact_hash` matches the resolved content at `artifact_ref`.
 2. The `verification_evidence.log_hash` matches the resolved content at `log_ref`.
-3. The `attestation_id` recomputes to the same value from the canonical serialization.
-4. The `signature` verifies against `issuer_public_key`.
+3. The `attestation_id` recomputes to the same value from the RFC 8785 JCS encoding of all fields except `attestation_id` and `signature`.
+4. `signing_key_id` resolves to an active Ed25519 public key in `schemas/registry/` for the issuer, and `signature` verifies against that key over `jcs(doc - {signature})`.
 5. The `issuer_guild` is in good standing per GS-FND-002 §9.
 6. The `issuer_moniker` is a current member of `issuer_guild` per that guild's published membership record.
+7. The beneficiary identity is present and distinct from the issuer identity.
 
-A verifier who can confirm all six items has fully verified the attestation. Anything less is partial verification and should be recorded as such.
+A verifier who can confirm all seven items has fully verified the attestation. Anything less is partial verification and should be recorded as such.
 
 ## 4. Recognition Rules
 
 Guild A recognizes Guild B's attestation if and only if:
 
-1. The attestation format is valid — conforms to `schemas/attestation.v1.json`.
-2. The signature verifies against `issuer_public_key`.
+1. The attestation format is valid — conforms to `schemas/attestation.v1.json`. An unsigned `schemas/merit-candidate.v1.json` record is not an attestation.
+2. `signing_key_id` resolves in `schemas/registry/`, and the Ed25519 signature verifies over `jcs(doc - {signature})`.
 3. The issuer guild is in good standing — attested within the current cycle per GS-FND-002 §9.
 4. The verification evidence is independently reproducible — §3.3 items 1 through 4 pass.
 5. Guild A has not issued a non-recognition notice under §6.
@@ -168,13 +197,16 @@ The handshake is a one-way publication per guild; two guilds "complete" the hand
 
 ## 9. Versioning
 
-This Protocol is versioned. Version 1 is defined by this document and `schemas/attestation.v1.json`.
+This Protocol is versioned. Version 1 is defined by this document and `schemas/attestation.v1.json`. Unsigned runtime candidates are a separate record, `schemas/merit-candidate.v1.json`, and are not a Protocol version of the signed attestation.
+
+This draft revision of Version 1 locks the cryptographic envelope: Ed25519, RFC 8785 JCS over `doc - {signature}`, `signing_key_id` referencing `schemas/registry/`, and a distinct beneficiary identity. The Protocol is not ratified. The schema filename remains `schemas/attestation.v1.json`.
 
 A version bump is required for:
 
 - Adding, removing, or renaming a required field in the attestation.
 - Adding or removing a value in the `verification_evidence.method` enumeration.
 - Changing the canonical serialization used for `attestation_id` or `signature`.
+- Changing the signature algorithm or the registry lookup used to resolve the verification key.
 - Changing the recognition rules in §4.
 - Changing the trust handshake in §8.
 
@@ -194,5 +226,10 @@ A guild that has not adopted the current version cannot issue recognized attesta
 | GS-REF-003 | Runtime interface — what Resileos does and does not do |
 | RS-INF-001 §6 Phase C | Resileos implementation of this Protocol's export |
 | RS-INF-002 | Ledger stores attestations; this Protocol defines their cross-guild format |
-| `schemas/attestation.v1.json` | Normative schema for §3 |
-| `examples/attestation-sample.json` | Worked example of §3 |
+| GS-OPS-011 | Candidate-to-attestation lifecycle for Resileos board completion |
+| `schemas/attestation.v1.json` | Normative schema for the signed attestation in §3 |
+| `schemas/merit-candidate.v1.json` | Unsigned runtime merit candidate |
+| `schemas/signing-key-registry.v1.json` | Schema for published Ed25519 signing keys |
+| `schemas/registry/signing-keys.v1.json` | Published signing-key registry referenced by `signing_key_id` |
+| `examples/attestation-sample.json` | Worked example of the signed attestation in §3 |
+| `examples/merit-candidate-sample.json` | Worked example of an unsigned merit candidate |

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jackyreaps/guild-system/schemas/attestation.v1.json",
   "title": "Guild System Merit Attestation v1",
-  "description": "Cross-guild merit attestation format defined by GS-CHR-009 §3.",
+  "description": "Signed cross-guild merit attestation defined by GS-CHR-009 §3. Invariants: (1) Signature is over jcs(doc - {signature}) (RFC 8785 JCS canonical JSON of the document minus the signature field). (2) signature is base64-encoded 64-byte Ed25519 (non-empty; 88-char standard base64 for 64 raw bytes). (3) signing_key_id references a key in schemas/registry/ (not an inline public key). Unsigned runtime candidates use schemas/merit-candidate.v1.json and are not attestations.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,12 +10,16 @@
     "attestation_id",
     "issuer_guild",
     "issuer_moniker",
-    "issuer_public_key",
+    "signing_key_id",
+    "beneficiary_guild",
+    "beneficiary_moniker",
     "artifact_ref",
     "artifact_hash",
     "verification_evidence",
     "six_dimension_score",
     "issued_at",
+    "signature_algorithm",
+    "canonicalization",
     "signature"
   ],
   "properties": {
@@ -26,22 +30,34 @@
     "attestation_id": {
       "type": "string",
       "pattern": "^att_[a-f0-9]{64}$",
-      "description": "att_ followed by the SHA-256 of the canonical serialization of all fields except this one and signature."
+      "description": "att_ followed by the SHA-256 of the RFC 8785 JCS encoding of all fields except attestation_id and signature."
     },
     "issuer_guild": {
       "type": "string",
-      "pattern": "^[a-z0-9-]+$"
+      "pattern": "^[a-z0-9_]{1,64}$"
     },
     "issuer_moniker": {
       "type": "string",
       "pattern": "^[a-z0-9-]+$"
     },
-    "issuer_public_key": {
+    "signing_key_id": {
       "type": "string",
-      "description": "Base64-encoded public key of the issuer moniker."
+      "pattern": "^[a-z0-9_]{1,64}$",
+      "description": "Identifier of an Ed25519 public key published in schemas/registry/. The attestation does not embed an inline public key."
+    },
+    "beneficiary_guild": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$",
+      "description": "Guild of the member who receives the attested merit. Distinct from the issuer identity."
+    },
+    "beneficiary_moniker": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Moniker of the member who receives the attested merit. Distinct from the issuer identity."
     },
     "artifact_ref": {
       "type": "string",
+      "minLength": 1,
       "description": "Content-addressed reference. The world: prefix is illustrative. Any stable content-addressed store URI is acceptable, provided artifact_hash matches the resolved content."
     },
     "artifact_hash": {
@@ -70,7 +86,8 @@
           ]
         },
         "log_ref": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "log_hash": {
           "type": "string",
@@ -102,9 +119,20 @@
       "type": "string",
       "format": "date-time"
     },
+    "signature_algorithm": {
+      "type": "string",
+      "const": "Ed25519"
+    },
+    "canonicalization": {
+      "type": "string",
+      "const": "rfc8785-jcs"
+    },
     "signature": {
       "type": "string",
-      "description": "Base64-encoded signature over the canonical serialization of all fields except signature."
+      "minLength": 88,
+      "maxLength": 88,
+      "pattern": "^[A-Za-z0-9+/]{86}==$",
+      "description": "Non-empty standard base64 encoding of the 64-byte Ed25519 signature over jcs(doc - {signature}). 64 raw bytes encode to 88 characters including padding."
     }
   }
 }
