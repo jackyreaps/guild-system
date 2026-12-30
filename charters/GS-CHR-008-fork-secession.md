@@ -88,7 +88,7 @@ The declared conditions are the member's protection. A guild that removes the fo
 
 ## 7. The Frame Profile
 
-Each guild's `meta.frame_profile` (`RS-INF-003`) records fork conditions in the ledger. When a member invokes a fork condition, the record is the evidence.
+Each guild's `meta.frame_profile` (`RS-INF-002`) records fork conditions in the ledger. When a member invokes a fork condition, the record is the evidence.
 
 ## 8. Cross-References
 
@@ -99,4 +99,4 @@ Each guild's `meta.frame_profile` (`RS-INF-003`) records fork conditions in the 
 | GS-CHR-005 §4 | Drift Remedy Ladder Step 6 |
 | GS-CHR-007 | Dispute resolution during and after fork |
 | GS-CHR-010 | Local Guild Charter Template (fork conditions required) |
-| RS-INF-003 | Frame profile records fork conditions |
+| RS-INF-002 | Frame profile records fork conditions |

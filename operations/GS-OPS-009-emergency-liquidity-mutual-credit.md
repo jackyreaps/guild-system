@@ -148,7 +148,7 @@ The guild may maintain a shared compute allocation that members can draw on, wit
 4. The member repays by future verified contribution.
 5. No interest. No fiat. No imputation.
 
-The pool draw is recorded in the ledger as a `compute_pool_draw` event (RS-INF-002 §4 extension). Repayment is recorded as a `compute_pool_repay` event when the contribution is verified.
+The pool draw is recorded in the ledger as a `compute_pool_draw` event (RS-INF-002). Repayment is recorded as a `compute_pool_repay` event when the contribution is verified.
 
 ### 5.4 Compute Advance
 
@@ -218,4 +218,4 @@ A guild that argues with the tax code cannot protect its members. A guild that b
 | GS-OPS-005 §6 | Disclosure boundary |
 | GS-OPS-008 §5.2 | Borrowing — distinguishes guild as borrower from guild as lender |
 | GS-MTX-005 | Credit exposure — confirms credits remain internal |
-| RS-INF-002 §4 | Ledger events: `advance_issued`, `advance_settled`, `compute_pool_draw`, `compute_pool_repay`, `compute_advance_issued`, `compute_advance_settled` |
+| RS-INF-002 | Ledger events: `advance_issued`, `advance_settled`, `compute_pool_draw`, `compute_pool_repay`, `compute_advance_issued`, `compute_advance_settled` |

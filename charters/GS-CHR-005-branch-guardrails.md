@@ -39,7 +39,7 @@ The Templars were not destroyed by a single decision at the top. They were destr
 - **Peer attestation** — annual, cross-guild, signed
 - **Transparency requirements** — annual published summary (artifacts, financial summary, funder concentration, jurisdiction spread, fork readiness)
 - **Member attestation** — internal whistleblower protection
-- **Canary indicators** — each guild publishes drift indicator status (see `RS-INF-003` §4 for frame profile indicators)
+- **Canary indicators** — each guild publishes drift indicator status (see `RS-INF-002` for frame profile indicators)
 - **Counsel review** — legal annexes per jurisdiction
 - **Cross-guild audit** — rotating, not central authority
 
@@ -80,4 +80,4 @@ Guardrails against a drift-detection system becoming a heresy tribunal:
 | GS-CHR-006 §8 | Demand Determination Scale (external — parallel) |
 | GS-CHR-008 Fork and Secession | Implements Step 6 |
 | GS-MTX-007 Drift Matrix | Full drift pattern mapping |
-| RS-INF-003 Frame Profile | Shear indicators in ledger format |
+| RS-INF-002 Ledger Schema | Shear indicators in ledger format (`meta.frame_profile`) |

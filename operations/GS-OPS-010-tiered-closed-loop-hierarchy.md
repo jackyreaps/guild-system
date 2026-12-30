@@ -191,4 +191,4 @@ Individual member balances and consolidation activity are not published. They ar
 | GS-OPS-008 §5 | Allocation of reserves to members |
 | GS-OPS-009 §5 | Compute allocation — burn, pool draw, advance |
 | GS-OPS-009 §7 | Private arrangements — the position this document §6 extends |
-| RS-INF-002 §4 | Ledger records `hub_consolidate` events |
+| RS-INF-002 | Ledger records `hub_consolidate` events |

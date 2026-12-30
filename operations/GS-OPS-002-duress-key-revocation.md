@@ -33,7 +33,7 @@ Each keypair has a pre-signed revocation certificate held by the member and by t
 
 Revocation is published to:
 
-- The member's guild ledger (`RS-INF-002` §4 `revoke` event, Phase B).
+- The member's guild ledger (`RS-INF-002` `revoke` event, Phase B).
 - The public revocation log (content-addressed, mirrored).
 - Peer guilds that have recognized the member's attestations.
 

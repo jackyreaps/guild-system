@@ -32,4 +32,4 @@ review_cycle: annual
 | GS-OPS-004 | Compute acquisition and metering |
 | GS-OPS-008 | Treasury allocation |
 | GS-OPS-009 | Emergency liquidity — mutual credit, advance, pass-through, compute |
-| RS-INF-002 §7.2 | Prohibited endpoints |
+| RS-INF-002 | Prohibited endpoints |

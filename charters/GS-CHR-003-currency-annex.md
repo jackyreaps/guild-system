@@ -84,7 +84,7 @@ The less convertible a unit, the lower its tax and regulatory exposure, and the 
 - Compute allocation at a premium (GS-OPS-009 §5.6)
 - Reselling allocated compute (GS-OPS-009 §5.6)
 
-**Runtime:** `RS-INF-002` §7.2 prohibits `/convert`, `/redeem`, `/transfer`, `/purchase`, `/withdraw` endpoints. Their absence is structural. Mutual credit, advance, and compute allocation events are recorded in the ledger as `advance_issued`, `advance_settled`, `compute_pool_draw`, `compute_pool_repay`, `compute_advance_issued`, and `compute_advance_settled`; they are not conversion events.
+**Runtime:** `RS-INF-002` API discipline prohibits `/convert`, `/redeem`, `/transfer`, `/purchase`, `/withdraw` endpoints. Their absence is structural. Mutual credit, advance, and compute allocation events are recorded in the ledger as `advance_issued`, `advance_settled`, `compute_pool_draw`, `compute_pool_repay`, `compute_advance_issued`, and `compute_advance_settled`; they are not conversion events.
 
 ## 7. Private Arrangements Between Members
 

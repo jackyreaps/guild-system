@@ -25,7 +25,7 @@ The Local Guild Charter is the guild's own constitutional document. It states wh
 ### 2.1 Guild Identity
 
 - Guild name.
-- Guild ID — lowercase slug, letters, digits, and hyphens only. Stable for the guild's lifetime.
+- Guild ID — lowercase identifier matching `^[a-z0-9_]{1,64}$` (letters, digits, and underscores only). Stable for the guild's lifetime.
 - Founding date.
 - Founding members, listed by moniker. Legal identity is optional.
 

@@ -59,7 +59,7 @@ It is a reference document. It does not create obligations. It cites the documen
 - Hold or move the Defense Fund. That is GS-CHR-006 §5.4.
 - Execute a legal fork. That is GS-CHR-008.
 - Implement ZKP identity verification as a mandatory gate. That is GS-CHR-011, and it is optional.
-- Convert Merit to Credits or Credits to external value. Prohibited by Compact Art. II and RS-INF-002 §7.2.
+- Convert Merit to Credits or Credits to external value. Prohibited by Compact Art. II and RS-INF-002.
 - Appoint a Council member, Senate seat, Steward, Princeps, or Sovereign. Portfolios are evidence; bodies decide (GS-CHR-012 §12.2).
 - Treat a rank name as a network office. A local rank named "steward" is not the Convocation Steward (GS-CHR-012 §12.2).
 
