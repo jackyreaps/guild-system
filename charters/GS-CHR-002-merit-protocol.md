@@ -77,6 +77,8 @@ Merit attestations are signed, portable, content-addressed. They reference the a
 - Attestor signature
 - Timestamp
 
+A runtime may first emit an unsigned merit candidate (`schemas/merit-candidate.v1.json`). Cross-guild recognition requires the signed attestation (`schemas/attestation.v1.json`) defined by GS-CHR-009 §3: Ed25519 over RFC 8785 JCS of the document minus `signature`, with `signing_key_id` resolving in `schemas/registry/`.
+
 Stored in the ledger event log (`RS-INF-002`) as `merit_award` events.
 
 ## 8. Cross-Guild Recognition

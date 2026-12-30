@@ -1,9 +1,11 @@
 {
   "attestation_version": 1,
-  "attestation_id": "att_3a7f9c2e1b8d4f6a0c5e9b2d7f1a8c4e6b0d3f5a9c7e2b4d6f8a0c1e3b5d7f9a",
+  "attestation_id": "att_29a23a9ed10da269de4253178b92c4485bbfc7c62b36543873eaa8cd50c46689",
   "issuer_guild": "demo",
   "issuer_moniker": "alice",
-  "issuer_public_key": "MCowBQYDK2VwAyEA7Xk9mN2pQ4rS6tU8vW0xY2zA4bC6dE8fG0hI2jK4lM6n",
+  "signing_key_id": "demo_alice_signing",
+  "beneficiary_guild": "demo",
+  "beneficiary_moniker": "bob",
   "artifact_ref": "world:audits/demo-training-loop:v1:9f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
   "artifact_hash": "9f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
   "verification_evidence": {
@@ -20,5 +22,7 @@
     "teaching_value": 3
   },
   "issued_at": "2026-11-04T14:30:00Z",
-  "signature": "MEUCIQDx7k9mN2pQ4rS6tU8vW0xY2zA4bC6dE8fG0hI2jK4lM6nAIgA1b3C5d7E9f0G2h4I6j8K0l2M4n6O8p0Q2r4S6t8U0v"
+  "signature_algorithm": "Ed25519",
+  "canonicalization": "rfc8785-jcs",
+  "signature": "CyIJCqm8Fu5GP5oxi2FuP3VPDUYcAHlLSiSdGNUXeXQscRcBoSTj1genY8GAuTzKYS91HsEdEbMaSWl7KYjJBg=="
 }

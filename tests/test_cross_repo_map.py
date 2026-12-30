@@ -38,4 +38,9 @@ def test_cross_repo_map_covers_every_tracked_policy_schema_example_file() -> Non
 
     attestation = mapped["schemas/attestation.v1.json"]
     assert attestation["status"] == "drifted"
-    assert "PR 2" in attestation["notes"]
+    assert "Ed25519" in attestation["notes"]
+    assert "merit-candidate.v1" in attestation["notes"]
+    candidate = mapped["schemas/merit-candidate.v1.json"]
+    assert candidate["status"] == "drifted"
+    registry = mapped["schemas/registry/signing-keys.v1.json"]
+    assert registry["status"] == "planned"

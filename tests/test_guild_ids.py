@@ -15,10 +15,15 @@ GUILD_ID_RULE_HINTS = (
 
 def test_schema_guild_id_patterns_use_underscores() -> None:
     attestation = load_json(ROOT / "schemas" / "attestation.v1.json")
+    candidate = load_json(ROOT / "schemas" / "merit-candidate.v1.json")
     charter = load_json(ROOT / "schemas" / "local-charter.checklist.json")
     issuer_guild = attestation["properties"]["issuer_guild"]["pattern"]
+    candidate_issuer = candidate["properties"]["issuer_guild"]["pattern"]
+    beneficiary_guild = attestation["properties"]["beneficiary_guild"]["pattern"]
     guild_id = charter["properties"]["guild_identity"]["properties"]["guild_id"]["pattern"]
     assert issuer_guild == GUILD_ID_PATTERN
+    assert candidate_issuer == GUILD_ID_PATTERN
+    assert beneficiary_guild == GUILD_ID_PATTERN
     assert guild_id == GUILD_ID_PATTERN
     compiled = re.compile(GUILD_ID_PATTERN)
     assert compiled.fullmatch("demo")
@@ -51,6 +56,11 @@ def test_example_guild_ids_match_underscore_pattern() -> None:
     attestation = load_json(ROOT / "examples" / "attestation-sample.json")
     issuer_guild = attestation["issuer_guild"]
     assert compiled.fullmatch(issuer_guild), issuer_guild
+    assert compiled.fullmatch(attestation["beneficiary_guild"]), attestation["beneficiary_guild"]
+
+    candidate = load_json(ROOT / "examples" / "merit-candidate-sample.json")
+    assert compiled.fullmatch(candidate["issuer_guild"]), candidate["issuer_guild"]
+    assert compiled.fullmatch(candidate["beneficiary_guild"]), candidate["beneficiary_guild"]
 
     stub = (ROOT / "examples" / "local-charter-stub.md").read_text(encoding="utf-8")
     match = re.search(r"^guild_id:\s*(\S+)\s*$", stub, flags=re.MULTILINE)

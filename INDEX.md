@@ -81,14 +81,18 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 
 | File | Validates | Source document |
 |---|---|---|
-| `schemas/attestation.v1.json` | Cross-guild merit attestation | GS-CHR-009 §3 |
+| `schemas/attestation.v1.json` | Signed cross-guild merit attestation (Ed25519 + RFC 8785 JCS) | GS-CHR-009 §3 |
+| `schemas/merit-candidate.v1.json` | Unsigned runtime merit candidate | GS-OPS-011, GS-CHR-009 §3.1.2 |
+| `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry | GS-CHR-009 §3.1.1 |
+| `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1 |
 | `schemas/local-charter.checklist.json` | Local Guild Charter required and optional sections | GS-CHR-010 §2 |
 
 ## Worked examples
 
 | File | Demonstrates |
 |---|---|
-| `examples/attestation-sample.json` | A filled attestation for `org:guild:demo` |
+| `examples/attestation-sample.json` | A filled signed attestation for `org:guild:demo` |
+| `examples/merit-candidate-sample.json` | An unsigned merit candidate for `org:guild:demo` |
 | `examples/local-charter-stub.md` | A minimal Local Guild Charter for `org:guild:demo` |
 
 ## External programs of record (not copied into this repo)
@@ -117,6 +121,6 @@ GS-FND-002 Compact
         → Resileos Phase A, Phase B, Phase C
 ```
 
-**Resileos Phase C** is blocked on **ratified** GS-CHR-009. The file exists as a draft; it is not ratified. Phase C implementation may begin against the draft format, but attestation exports are not recognized across guilds until GS-CHR-009 is ratified.
+**Resileos Phase C** is blocked on **ratified** GS-CHR-009. The file exists as a draft; it is not ratified. Phase C implementation may begin against the draft format, but attestation exports are not recognized across guilds until GS-CHR-009 is ratified. Unsigned runtime candidates use `schemas/merit-candidate.v1.json`. Signed cross-guild attestations use `schemas/attestation.v1.json` with Ed25519 and RFC 8785 JCS.
 
 **Ranks, titles, and valor portfolios** are implemented in RS-INF-003 and RS-INF-004. They are runtime records, not authority. GS-CHR-012 §12 governs how they feed representation under whichever structural model the network has chosen.
