@@ -67,7 +67,7 @@ This table is the canonical `CREST_MAP` source parsed by Resileos's `gen_contrac
 
 The three keys and their unlocks are locked. A runtime copy that disagrees with this table is non-conforming.
 
-A `CREST_MAP` `render_tier` unlock is still usable only up to the Soul's commitment-tier `render_tier_cap` in [`schemas/tier-quotas.md`](tier-quotas.md). The effective render tier is the lower of the unlocked `CREST_MAP` tier and the `render_tier_cap`. The cap never removes a crest, and a commitment tier never grants a `CREST_MAP` unlock that has not been earned. See §4.
+A `CREST_MAP` `render_tier` unlock is still usable only up to the Soul's commitment-tier `render_tier_cap` in [`schemas/tier-quotas.md`](tier-quotas.md). The render-tier ladder is `2d_medallion` < `2d_articulated` < `25d_physics` < `3d_high_fidelity`. The effective render tier is the lower of the unlocked `CREST_MAP` tier and the `render_tier_cap`. A Visitor who holds `chiron_verified` keeps that crest, while the effective render tier stays at `2d_medallion` until Companion or higher. The cap never removes a crest, and a commitment tier never grants a `CREST_MAP` unlock that has not been earned. See §4.
 
 ## 4. Render-tier cap
 
@@ -75,12 +75,14 @@ A `render_tier` unlock, including each `CREST_MAP` unlock above, is usable only 
 
 | Commitment tier | `render_tier_cap` |
 |---|---|
-| Visitor | `2d_articulated` |
+| Visitor | `2d_medallion` |
 | Companion | `25d_physics` |
 | Specialist | `3d_high_fidelity` |
 | Architect | `3d_high_fidelity` |
 
-The effective render tier is the lower of the unlocked render tier and the `render_tier_cap`. An unlock above the cap is retained and becomes usable if the cap later allows it. The cap never removes a crest.
+Render-tier ordering: `2d_medallion` < `2d_articulated` < `25d_physics` < `3d_high_fidelity`.
+
+The effective render tier is the lower of the unlocked render tier and the `render_tier_cap`. An unlock above the cap is retained and becomes usable if the cap later allows it. The cap never removes a crest. A Visitor with `chiron_verified` therefore keeps the crest, and the effective render tier remains `2d_medallion` until the cap rises at Companion or higher.
 
 Conversely, a commitment tier or payment never grants an unlock that has not been earned by verified clears.
 

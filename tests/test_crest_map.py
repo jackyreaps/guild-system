@@ -46,11 +46,13 @@ def test_crest_unlocks_locks_canonical_crest_map_keys_and_tiers() -> None:
 
 def test_crest_map_unlocks_remain_bounded_by_render_tier_cap() -> None:
     quotas = TIER_QUOTAS_PATH.read_text(encoding="utf-8")
-    for tier in CANONICAL_CREST_MAP.values():
-        assert f"`{tier}`" in quotas, f"tier-quotas.md is missing CREST_MAP render tier {tier}"
-    assert "2d_articulated" in quotas
+    for tier in ("2d_medallion", "25d_physics", "3d_high_fidelity"):
+        assert f"`{tier}`" in quotas, f"tier-quotas.md is missing render_tier_cap value {tier}"
+    assert "2d_articulated" not in quotas
     crest_text = _crest_unlocks_text()
     assert "usable only up to the Soul's commitment-tier `render_tier_cap`" in crest_text
+    assert "| Visitor | `2d_medallion` |" in crest_text
+    assert "`2d_medallion` < `2d_articulated` < `25d_physics` < `3d_high_fidelity`" in crest_text
 
 
 def test_cross_repo_map_notes_crest_map_contract_readers() -> None:

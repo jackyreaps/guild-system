@@ -33,7 +33,7 @@ This document defines the four commitment tiers — `Visitor`, `Companion`, `Spe
 | `max_souls` | 1 | 3 | 10 | 50 |
 | `max_party` | 1 | 1 | 4 | 16 |
 | `max_worlds` | 0 | 1 | 5 | 50 |
-| `render_tier_cap` | `2d_articulated` | `25d_physics` | `3d_high_fidelity` | `3d_high_fidelity` |
+| `render_tier_cap` | `2d_medallion` | `25d_physics` | `3d_high_fidelity` | `3d_high_fidelity` |
 | `obol_slots` | 0 | 2 | 10 | 50 |
 
 Canonical tier identifiers are the uppercase forms `VISITOR`, `COMPANION`, `SPECIALIST`, `ARCHITECT`. The display names above are equivalent.
@@ -47,7 +47,7 @@ Canonical tier identifiers are the uppercase forms `VISITOR`, `COMPANION`, `SPEC
 | `max_souls` | Maximum Souls the tier may hold. |
 | `max_party` | Maximum Souls in one party, including the initiating Soul. Bounds [`schemas/party-charter.md`](party-charter.md). |
 | `max_worlds` | Maximum worlds the tier may hold. `0` means no world may be held. |
-| `render_tier_cap` | Highest render tier the commitment tier may use. Ordering: `2d_articulated` < `25d_physics` < `3d_high_fidelity`. |
+| `render_tier_cap` | Highest render tier the commitment tier may use. Ordering: `2d_medallion` < `25d_physics` < `3d_high_fidelity`. |
 | `obol_slots` | Number of obol slots available to the tier. |
 
 The accounting period for `state_steps` and `hdrift_escalations` is not fixed by this draft. Until a later revision fixes it, a runtime must not infer a period from the commercial billing tiers.
