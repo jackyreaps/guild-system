@@ -55,6 +55,7 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | GS-OPS-010 | Tiered Closed-Loop Unit Hierarchy | Draft | No | `operations/GS-OPS-010-tiered-closed-loop-hierarchy.md` |
 | GS-OPS-011 | Resileos Board Completion as Merit and Credit | Draft | No | `operations/GS-OPS-011-resileos-merit.md` |
 | RS-INF-002 (Guild contract) | `guild_ledger.json` Data Contract | Draft | No | `operations/rs-inf-002-ledger-schema.md` |
+| — | Signing Key Lifecycle and Rotation | Draft | No | `operations/key-rotation.md` |
 
 ## Matrices (MTX)
 
@@ -85,8 +86,8 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 |---|---|---|
 | `schemas/attestation.v1.json` | Signed cross-guild merit attestation (Ed25519 + RFC 8785 JCS) | GS-CHR-009 §3 |
 | `schemas/merit-candidate.v1.json` | Unsigned runtime merit candidate | GS-OPS-011, GS-CHR-009 §3.1.2 |
-| `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry | GS-CHR-009 §3.1.1 |
-| `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1 |
+| `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry with lifecycle status and `max_active_keys` | GS-CHR-009 §3.1.1, `operations/key-rotation.md` |
+| `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1, `operations/key-rotation.md` |
 | `schemas/local-charter.checklist.json` | Local Guild Charter required and optional sections | GS-CHR-010 §2 |
 
 ## Policy schemas (Markdown)

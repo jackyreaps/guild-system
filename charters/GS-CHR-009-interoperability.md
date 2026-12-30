@@ -96,7 +96,7 @@ sig = ed25519_sign(private_key, payload)
 doc["signature"] = base64(sig)
 ```
 
-`jcs` is RFC 8785 JSON Canonicalization Scheme. The payload is the JCS encoding of the document minus the `signature` field. The signature is not included in the signed payload. Verification resolves `signing_key_id` in `schemas/registry/`, confirms the registry entry is an active Ed25519 key for the issuer, and checks `signature` against that public key over the same JCS payload.
+`jcs` is RFC 8785 JSON Canonicalization Scheme. The payload is the JCS encoding of the document minus the `signature` field. The signature is not included in the signed payload. Verification resolves `signing_key_id` in `schemas/registry/`, confirms the registry entry is an Ed25519 key for the issuer whose status is `active` or `deprecated`, and checks `signature` against that public key over the same JCS payload. A `revoked` key fails verification. Lifecycle rules are in `operations/key-rotation.md`.
 
 ### 3.1.2 Candidate-to-attestation lifecycle
 
@@ -133,7 +133,7 @@ Given only the attestation and public resources:
 1. The `artifact_hash` matches the resolved content at `artifact_ref`.
 2. The `verification_evidence.log_hash` matches the resolved content at `log_ref`.
 3. The `attestation_id` recomputes to the same value from the RFC 8785 JCS encoding of all fields except `attestation_id` and `signature`.
-4. `signing_key_id` resolves to an active Ed25519 public key in `schemas/registry/` for the issuer, and `signature` verifies against that key over `jcs(doc - {signature})`.
+4. `signing_key_id` resolves to an Ed25519 public key in `schemas/registry/` for the issuer whose status is `active` or `deprecated`, and `signature` verifies against that key over `jcs(doc - {signature})`. A `revoked` key fails this check.
 5. The `issuer_guild` is in good standing per GS-FND-002 §9.
 6. The `issuer_moniker` is a current member of `issuer_guild` per that guild's published membership record.
 7. The beneficiary identity is present and distinct from the issuer identity.
@@ -231,5 +231,6 @@ A guild that has not adopted the current version cannot issue recognized attesta
 | `schemas/merit-candidate.v1.json` | Unsigned runtime merit candidate |
 | `schemas/signing-key-registry.v1.json` | Schema for published Ed25519 signing keys |
 | `schemas/registry/signing-keys.v1.json` | Published signing-key registry referenced by `signing_key_id` |
+| `operations/key-rotation.md` | Signing-key lifecycle and manual rotation procedure |
 | `examples/attestation-sample.json` | Worked example of the signed attestation in §3 |
 | `examples/merit-candidate-sample.json` | Worked example of an unsigned merit candidate |

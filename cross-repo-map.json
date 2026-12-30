@@ -244,6 +244,14 @@
       "notes": "Guild-side guild_ledger.json Soul-state contract (soul_id, chain_head, crests, metrics) read by planned compute_gate.py and party_orchestrator.py. Pinned RS-INF-002 remains a Merit/Credits sidecar; chain-break rejection (409 chain_invalid) is not implemented at the pinned commit."
     },
     {
+      "path": "operations/key-rotation.md",
+      "status": "planned",
+      "resileos": [
+        "verify_attestation()"
+      ],
+      "notes": "Manual Ed25519 signing-key lifecycle: active signs and verifies, deprecated verifies for 30 days, revoked rejects. Pins Resileos verify_attestation(): status == revoked returns False; otherwise verify Ed25519 over jcs(doc - {signature}). At most 2 keys may be active. verify_attestation() is not present at the pinned commit."
+    },
+    {
       "path": "matrices/GS-MTX-001-adversarial-legality.md",
       "status": "policy_only",
       "resileos": [],
@@ -361,7 +369,7 @@
       "resileos": [
         "docs/320-titanos/guild-merit.md"
       ],
-      "notes": "Schema for published Ed25519 signing keys referenced by attestation signing_key_id. Resileos has no equivalent registry schema at the pinned commit."
+      "notes": "Schema for published Ed25519 signing keys referenced by attestation signing_key_id. Lifecycle status is active, deprecated, or revoked, with active_from, deprecated_at, and revoked_at. max_active_keys is 2. Resileos has no equivalent registry schema at the pinned commit."
     },
     {
       "path": "schemas/registry/signing-keys.v1.json",
@@ -369,7 +377,7 @@
       "resileos": [
         "docs/320-titanos/guild-merit.md"
       ],
-      "notes": "Demo registry instance for signing_key_id demo_alice_signing. Resileos does not yet publish a signing-key registry at the pinned commit."
+      "notes": "Demo registry instance for signing_key_id demo_alice_signing, with max_active_keys 2 and lifecycle timestamps. Resileos does not yet publish a signing-key registry at the pinned commit."
     },
     {
       "path": "schemas/local-charter.checklist.json",
