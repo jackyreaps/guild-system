@@ -2,14 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jackyreaps/guild-system/schemas/signing-key-registry.v1.json",
   "title": "Guild System Signing Key Registry v1",
-  "description": "Published Ed25519 signing keys referenced by attestation.v1 signing_key_id. Registry instances live under schemas/registry/. Attestations do not embed inline public keys.",
+  "description": "Published Ed25519 signing keys referenced by attestation.v1 signing_key_id. Registry instances live under schemas/registry/. Attestations do not embed inline public keys. Lifecycle: status is active, deprecated, or revoked. At most max_active_keys (const 2) keys may have status active at any time; CI fails if a 3rd active key is added. active_from is required. deprecated_at and revoked_at are ISO-8601 date or date-time strings, or null.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["registry_version", "keys"],
+  "required": ["registry_version", "max_active_keys", "keys"],
   "properties": {
     "registry_version": {
       "type": "integer",
       "const": 1
+    },
+    "max_active_keys": {
+      "type": "integer",
+      "const": 2,
+      "default": 2,
+      "description": "At most 2 keys with status \"active\" at any time. If a 3rd active key is added, CI fails. This bound prevents accidental dual-signing beyond a planned rotation overlap."
     },
     "keys": {
       "type": "array",
@@ -23,7 +29,10 @@
           "public_key",
           "issuer_guild",
           "issuer_moniker",
-          "status"
+          "status",
+          "active_from",
+          "deprecated_at",
+          "revoked_at"
         ],
         "properties": {
           "signing_key_id": {
@@ -51,10 +60,35 @@
           },
           "status": {
             "type": "string",
-            "enum": ["active", "revoked"]
+            "enum": ["active", "deprecated", "revoked"]
+          },
+          "active_from": {
+            "$ref": "#/$defs/iso8601_date_or_datetime",
+            "description": "ISO-8601 date or date-time when this key became active."
+          },
+          "deprecated_at": {
+            "description": "ISO-8601 date or date-time when this key was deprecated, or null while the key is still active.",
+            "anyOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/iso8601_date_or_datetime" }
+            ]
+          },
+          "revoked_at": {
+            "description": "ISO-8601 date or date-time when this key was revoked, or null while the key is not revoked.",
+            "anyOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/iso8601_date_or_datetime" }
+            ]
           }
         }
       }
+    }
+  },
+  "$defs": {
+    "iso8601_date_or_datetime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2}))?$",
+      "description": "ISO-8601 calendar date (YYYY-MM-DD) or date-time with timezone."
     }
   }
 }
