@@ -4,7 +4,7 @@ title: Crest Unlocks — Costume and Render Tier
 status: draft
 category: schema
 depends_on: [GS-FND-002, GS-CHR-002, schemas/tier-quotas.md, schemas/achievements.md, charters/compute-fairness.md]
-runtime_refs: [RS-INF-002]
+runtime_refs: [RS-INF-002, gen_contracts.py, contracts.py]
 review_cycle: annual
 ---
 
@@ -48,20 +48,34 @@ Unlocks are per sector and cumulative: a higher level includes the lower levels 
 
 | Verified clears in one sector | `CostumeStylePack` unlock | `render_tier` unlock |
 |---|---|---|
-| 1 | Sector apprentice pack | `2d_medallion` |
+| 1 | Sector apprentice pack | `2d_articulated` |
 | 3 | Sector journeyman pack | `25d_physics` |
 | 7 | Sector master pack | `3d_high_fidelity` |
 | Guild Master Crest in the sector ([`schemas/achievements.md`](achievements.md)) | Sector Guild Master pack | `3d_high_fidelity` |
 
 The thresholds above are a draft proposal for review. They are not ratified.
 
+### Canonical `CREST_MAP`
+
+This table is the canonical `CREST_MAP` source parsed by Resileos's `gen_contracts.py`. After this table is locked, `gen_contracts.py` reads these keys and `render_tier` unlocks from this file. `contracts.py` must not keep a divergent local dict.
+
+| `CREST_MAP` key | `render_tier` unlock |
+|---|---|
+| `chiron_verified` | `2d_articulated` |
+| `guild_cleared` | `25d_physics` |
+| `guild_master` | `3d_high_fidelity` |
+
+The three keys and their unlocks are locked. A runtime copy that disagrees with this table is non-conforming.
+
+A `CREST_MAP` `render_tier` unlock is still usable only up to the Soul's commitment-tier `render_tier_cap` in [`schemas/tier-quotas.md`](tier-quotas.md). The effective render tier is the lower of the unlocked `CREST_MAP` tier and the `render_tier_cap`. The cap never removes a crest, and a commitment tier never grants a `CREST_MAP` unlock that has not been earned. See §4.
+
 ## 4. Render-tier cap
 
-A `render_tier` unlock is usable only up to the Soul's commitment-tier `render_tier_cap` ([`schemas/tier-quotas.md`](tier-quotas.md)):
+A `render_tier` unlock, including each `CREST_MAP` unlock above, is usable only up to the Soul's commitment-tier `render_tier_cap` ([`schemas/tier-quotas.md`](tier-quotas.md)):
 
 | Commitment tier | `render_tier_cap` |
 |---|---|
-| Visitor | `2d_medallion` |
+| Visitor | `2d_articulated` |
 | Companion | `25d_physics` |
 | Specialist | `3d_high_fidelity` |
 | Architect | `3d_high_fidelity` |
@@ -96,6 +110,6 @@ If a checkpoint supporting a clear is invalidated, the clears and unlocks that d
 | Document | Relationship |
 |---|---|
 | [`schemas/achievements.md`](achievements.md) | Crest definitions and unlock conditions |
-| [`schemas/tier-quotas.md`](tier-quotas.md) | `render_tier_cap` |
+| [`schemas/tier-quotas.md`](tier-quotas.md) | `render_tier_cap`; `CREST_MAP` unlocks remain capped |
 | [`schemas/save-format.md`](save-format.md) | `crests` in `guild_ledger.json` |
 | [`charters/compute-fairness.md`](../charters/compute-fairness.md) | Unlocks never affect truth |

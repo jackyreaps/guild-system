@@ -66,6 +66,8 @@ Verification is identical for every commitment tier and every billing tier ([`ch
 
 Clear counts are distinct verified clears within the sector. These thresholds are a draft proposal for review and match the unlock levels in [`schemas/crest-unlocks.md`](crest-unlocks.md). Downstream use must itself be verified; a self-reported or self-forked use does not qualify.
 
+The canonical `CREST_MAP` keys parsed by Resileos `gen_contracts.py` are locked in [`schemas/crest-unlocks.md`](crest-unlocks.md): `chiron_verified` → `2d_articulated`, `guild_cleared` → `25d_physics`, `guild_master` → `3d_high_fidelity`. Those `render_tier` unlocks remain bounded by `render_tier_cap` in [`schemas/tier-quotas.md`](tier-quotas.md).
+
 ## 5. Non-purchasability
 
 - Crests and achievements cannot be bought, gifted, transferred, or granted by a commitment tier, a billing tier, Guild Credits, Resileos commercial credits, or any payment.
@@ -88,7 +90,7 @@ Resileos evaluates crests locally and instantly from `.rslz`. The Guild System v
 
 | Document | Relationship |
 |---|---|
-| [`schemas/crest-unlocks.md`](crest-unlocks.md) | Cosmetic and render unlocks from crests |
+| [`schemas/crest-unlocks.md`](crest-unlocks.md) | Cosmetic and render unlocks from crests; canonical `CREST_MAP` |
 | [`schemas/save-format.md`](save-format.md) | `crests` field |
 | [`schemas/verifiable-creator-metrics.md`](verifiable-creator-metrics.md) | Metrics grounded in the same provenance |
 | GS-CHR-002 §9, §10 | Anti-gaming; rescission of Merit |
