@@ -14,7 +14,7 @@ review_cycle: annual
 
 Merit is not a scoreboard. It is a codifying mechanism — the unit that lets a formalist's proof and a builder's training loop be placed on the same plane. This document specifies what counts as contribution, how contributions are weighted across domains, how Merit is recorded, and how it is protected from gaming.
 
-Implements the Merit Ledger defined in GS-FND-002 §3 and `RS-INF-002` §3.2. Does not implement the Credits Ledger — that is GS-CHR-003.
+Implements the Merit Ledger defined in GS-FND-002 §3 and `RS-INF-002`. Does not implement the Credits Ledger — that is GS-CHR-003.
 
 ## 2. The Commensuration Problem
 
@@ -77,7 +77,7 @@ Merit attestations are signed, portable, content-addressed. They reference the a
 - Attestor signature
 - Timestamp
 
-Stored in the ledger event log (`RS-INF-002` §3.4) as `merit_award` events.
+Stored in the ledger event log (`RS-INF-002`) as `merit_award` events.
 
 ## 8. Cross-Guild Recognition
 
@@ -126,4 +126,5 @@ Merit is recorded against the moniker, never against a legal identity. Attributi
 | GS-MTX-003 Merit Anti-Gaming | Full attack vector analysis |
 | GS-MTX-004 Merit Commensuration | Cross-domain comparison matrix |
 | RS-INF-002 Ledger Schema | Storage format |
-| RS-INF-003 Frame Profile | Claim labeling for merit attestations |
+| RS-INF-002 Ledger Schema | Claim labeling for merit attestations (`meta.frame_profile`) |
+| RS-INF-003 Ranks and Work Board | Local rank thresholds and work items |

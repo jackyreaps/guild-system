@@ -29,4 +29,4 @@ review_cycle: annual
 |---|---|
 | GS-CHR-002 §3 | Universal primitive |
 | GS-CHR-002 §4 | Six dimensions |
-| RS-INF-003 | Claim labels |
+| RS-INF-002 | Claim labels (`meta.frame_profile`) |

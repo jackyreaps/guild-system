@@ -41,7 +41,7 @@ The canonical structure is defined by the JSON Schema at `schemas/attestation.v1
 {
   "attestation_version": 1,
   "attestation_id": "att_<sha256-of-canonical-serialization>",
-  "issuer_guild": "<guild-slug>",
+  "issuer_guild": "<guild_id>",
   "issuer_moniker": "<moniker-slug>",
   "issuer_public_key": "<base64-public-key>",
   "artifact_ref": "<content-addressed-reference>",
@@ -68,7 +68,8 @@ The canonical structure is defined by the JSON Schema at `schemas/attestation.v1
 
 - **`attestation_version`.** Integer. Currently `1`. Incremented only on breaking format changes.
 - **`attestation_id`.** String matching `att_[a-f0-9]{64}`. The `att_` prefix followed by the SHA-256 of the canonical serialization of all fields except `attestation_id` and `signature`. This makes the ID self-verifying: any party can recompute it.
-- **`issuer_guild`, `issuer_moniker`.** Lowercase slugs matching `[a-z0-9-]+`.
+- **`issuer_guild`.** Guild identifier matching `^[a-z0-9_]{1,64}$`.
+- **`issuer_moniker`.** Lowercase slug matching `[a-z0-9-]+`.
 - **`issuer_public_key`.** Base64-encoded public key of the issuer's moniker keypair.
 - **`artifact_ref`.** Content-addressed reference to the attested artifact. The format is implementation-defined; the requirement is that resolving `artifact_ref` yields content whose hash matches `artifact_hash`.
 - **`artifact_hash`.** Lowercase hex SHA-256 of the artifact content.

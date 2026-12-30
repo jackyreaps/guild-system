@@ -78,7 +78,7 @@ The burn path consumes credits immediately. The pool and advance paths create co
 
 **The burn is:**
 - An internal accounting event: "this member consumed this much of the guild's allocated compute."
-- Recorded in the guild ledger as `credits_burn` (RS-INF-002 §4).
+- Recorded in the guild ledger as `credits_burn` (RS-INF-002).
 - A use of credits that were earned by contribution.
 - The only way a member consumes guild-allocated compute without creating a future obligation.
 
@@ -242,4 +242,4 @@ Local counsel reviews.
 | GS-OPS-009 §5 | Compute allocation — burn, pool draw, advance |
 | GS-MTX-002 | Per-jurisdiction matrix |
 | RS-INF-001 §3 | `world:` namespace for registered artifacts |
-| RS-INF-002 §4 | `credits_burn`, `compute_pool_draw`, `compute_advance_issued` events |
+| RS-INF-002 | `credits_burn`, `compute_pool_draw`, `compute_advance_issued` events |

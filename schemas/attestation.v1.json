@@ -30,7 +30,7 @@
     },
     "issuer_guild": {
       "type": "string",
-      "pattern": "^[a-z0-9-]+$"
+      "pattern": "^[a-z0-9_]{1,64}$"
     },
     "issuer_moniker": {
       "type": "string",

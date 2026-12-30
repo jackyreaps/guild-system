@@ -24,6 +24,6 @@ Resileos free tier remains. Credits add additional use. Work earns them. Use bur
 
 ## Cross-reference
 
-Resileos: `docs/guild-merit.md`.
+Resileos: `docs/320-titanos/guild-merit.md`.
 Schema: `schemas/attestation.v1.json`.
 Compact: GS-FND-002 Article II.

@@ -34,8 +34,8 @@ Its purpose is to provide a lawful, merit-based alternative to institutional nar
 - **Forge Circle.** A temporary, mission-specific circle formed when formalist and empirical members overlap.
 - **Member.** An individual participating in a chartered guild under a moniker. Membership does not require disclosure of legal identity at the system level.
 - **Moniker.** A persistent pseudonymous identity bound to a cryptographic keypair.
-- **Merit.** A permanent, non-transferable, non-purchasable record of verified contribution. The exclusive metric for governance authority, calibration rights, and peer attestation weighting. Stored in the Merit Ledger (`RS-INF-002` §3.2).
-- **Credits.** A variable internal accounting unit used to access shared compute, tools, material resources, and educational services. Burn-on-use. Cannot be converted to Merit. Stored in the Credits Ledger (`RS-INF-002` §3.2).
+- **Merit.** A permanent, non-transferable, non-purchasable record of verified contribution. The exclusive metric for governance authority, calibration rights, and peer attestation weighting. Stored in the Merit Ledger (`RS-INF-002`).
+- **Credits.** A variable internal accounting unit used to access shared compute, tools, material resources, and educational services. Burn-on-use. Cannot be converted to Merit. Stored in the Credits Ledger (`RS-INF-002`).
 - **Reserve.** Any asset held by a guild for operational continuity.
 - **Guild Work.** Public or authorized contribution produced under a guild charter.
 - **Hostile State.** A state actor using unlawful, predatory, or extrajudicial means to suppress lawful public-interest work. See GS-CHR-001 §3.2 for the expanded definition covering law-as-weapon.
@@ -60,7 +60,7 @@ The convertibility cap avoids tax and regulatory exposure, ensures credits can o
 
 Any guild wishing to operate a semi-closed or convertible instrument must file a compliance annex (GS-CHR-003) and obtain local counsel sign-off. The default is closed-loop.
 
-**Runtime:** `RS-INF-002` §7.2 prohibits `/convert`, `/redeem`, and `/transfer` endpoints. Their absence is structural.
+**Runtime:** `RS-INF-002` API discipline prohibits `/convert`, `/redeem`, and `/transfer` endpoints. Their absence is structural.
 
 ### Article III — The Tax-Integrity Floor
 
@@ -105,7 +105,7 @@ No guild may depend on a single funder, university, lab, state, legal form, or j
 
 No guild may be operationally opaque. Members may be pseudonymous; the guild's methods, artifacts, financial summaries, and operation must be verifiable by peers.
 
-**Runtime:** `RS-INF-001` §3.2 names this as the reason for the namespaced subject scheme. `RS-INF-003` operationalizes it via the frame profile's claim labels.
+**Runtime:** `RS-INF-001` names this as the reason for the namespaced subject scheme. `RS-INF-002` operationalizes it via the frame profile's claim labels.
 
 ## 6. Minimum Standards
 
@@ -210,8 +210,8 @@ Emergency amendments (new legal threat category) may be ratified by two-thirds o
 | GS-MTX-001 Adversarial Legality | Threat mapping |
 | GS-REF-001 Historical Overlay | Historical foundation |
 | RS-INF-001 Guild Infra | Runtime implementation |
-| RS-INF-002 Ledger Schema | Data contract for Merit/Credits |
-| RS-INF-003 Frame Profile | Founding orientation and shear detection |
+| RS-INF-002 Ledger Schema | Data contract for Merit/Credits, including founding orientation and shear detection (`meta.frame_profile`) |
+| RS-INF-003 Ranks and Work Board | Local rank thresholds and work items |
 
 ## 13. Effective Date
 
