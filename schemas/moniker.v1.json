@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jackyreaps/guild-system/schemas/moniker.v1.json",
+  "title": "Guild System Per-Hub Moniker v1",
+  "description": "Per-hub Soul moniker and sharing settings. This record is a per-hub setting, not a global identity: the same Soul may hold a different alias, display_alias, share_individual, share_group, and legion on each hub_id. moniker_id is derived as sha3_256(soul_id + alias)[:12]. soul_ref references the Soul character_anchor and is immutable. alias is the canonical lowercase id. display_alias is optional and case-preserving.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "moniker_id",
+    "alias",
+    "soul_ref",
+    "hub_id",
+    "share_individual",
+    "share_group",
+    "legion"
+  ],
+  "properties": {
+    "moniker_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,12}$",
+      "description": "Derived as sha3_256(soul_id + alias)[:12]. The first 12 hex characters of the SHA3-256 digest of the concatenation of soul_id and the canonical alias."
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{2,32}$",
+      "description": "Canonical lowercase id for this Soul on this hub. Lowercase letters, digits, and underscores only; 2 to 32 characters."
+    },
+    "display_alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Optional case-preserving display form of the alias, for example \"Ash\". Presentation only; alias remains the canonical lowercase id."
+    },
+    "soul_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "References the Soul character_anchor. This field is immutable: it is bound at creation and is not rewritten when alias, display_alias, or sharing settings change."
+    },
+    "hub_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$",
+      "description": "Hub this moniker setting belongs to. Sharing, alias, and legion are per hub, not global."
+    },
+    "share_individual": {
+      "type": "string",
+      "enum": ["anonymous", "alias", "full"],
+      "description": "Per-hub individual sharing mode: anonymous, alias, or full."
+    },
+    "share_group": {
+      "type": "string",
+      "enum": ["private", "contribute", "open"],
+      "description": "Per-hub group sharing mode: private, contribute, or open."
+    },
+    "legion": {
+      "enum": ["cinema", "code", "world", "open", null],
+      "description": "Per-hub legion affiliation: cinema, code, world, open, or null when the Soul is not in a legion on this hub."
+    }
+  }
+}

@@ -38,6 +38,8 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | GS-CHR-011 | Identity and Alias Protocol | Draft | No | `charters/GS-CHR-011-identity-alias.md` |
 | GS-CHR-012 | Structural Models for Scale — Convocation, Imperium, and Sovereignty | Draft | No | `charters/GS-CHR-012-structural-models-scale.md` |
 | — | Compute Fairness — Zero Pay-to-Win on Truth | Draft | No | `charters/compute-fairness.md` |
+| — | Consensus Invariant | Draft | No | `charters/consensus-invariant.md` |
+| — | Anti-Gaming | Draft | No | `charters/anti-gaming.md` |
 
 ## Operations (OPS)
 
@@ -89,6 +91,7 @@ The authoritative document hierarchy is stated in Compact §8: FND > CHR > OPS >
 | `schemas/signing-key-registry.v1.json` | Published Ed25519 signing-key registry with lifecycle status and `max_active_keys` | GS-CHR-009 §3.1.1, `operations/key-rotation.md` |
 | `schemas/registry/signing-keys.v1.json` | Demo signing keys referenced by `signing_key_id` | GS-CHR-009 §3.1.1, `operations/key-rotation.md` |
 | `schemas/local-charter.checklist.json` | Local Guild Charter required and optional sections | GS-CHR-010 §2 |
+| `schemas/moniker.v1.json` | Per-hub Soul moniker and sharing settings | `charters/consensus-invariant.md` |
 
 ## Policy schemas (Markdown)
 
@@ -112,6 +115,7 @@ These Markdown schema documents specify contracts that Resileos reads. They are 
 | `examples/attestation-sample.json` | A filled signed attestation for `org:guild:demo` |
 | `examples/merit-candidate-sample.json` | An unsigned merit candidate for `org:guild:demo` |
 | `examples/local-charter-stub.md` | A minimal Local Guild Charter for `org:guild:demo` |
+| `examples/moniker-sample.json` | A per-hub moniker record for alias `ash` on hub `titanos_demo` |
 
 ## External programs of record (not copied into this repo)
 
