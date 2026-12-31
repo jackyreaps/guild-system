@@ -404,7 +404,7 @@
       "path": "schemas/moniker.v1.json",
       "status": "planned",
       "resileos": [],
-      "notes": "Per-hub Soul moniker schema: alias ^[a-z0-9_]{2,32}$, moniker_id sha3_256(soul_id + alias)[:12], immutable soul_ref to character_anchor, and per-hub share_individual, share_group, and legion. Resileos has no equivalent moniker schema at the pinned commit."
+      "notes": "Per-hub Soul moniker schema: alias ^[a-z0-9-]{2,32}$ matching issuer_moniker/beneficiary_moniker, moniker_id sha3_256(soul_id + alias)[:12], immutable soul_ref to character_anchor, and per-hub share_individual, share_group, and legion. Bridges should normalize underscores to hyphens (slug.replace(\"_\", \"-\")) before emitting. Resileos has no equivalent moniker schema at the pinned commit."
     },
     {
       "path": "schemas/achievements.md",
@@ -508,7 +508,7 @@
       "path": "examples/moniker-sample.json",
       "status": "planned",
       "resileos": [],
-      "notes": "Valid per-hub moniker example against schemas/moniker.v1.json. Alias ash, display_alias Ash, hub titanos_demo. No Resileos moniker validator consumes this example at the pinned commit."
+      "notes": "Valid per-hub moniker example against schemas/moniker.v1.json. Alias ash-smith, display_alias Ash, hub titanos_demo. No Resileos moniker validator consumes this example at the pinned commit."
     }
   ]
 }
