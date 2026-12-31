@@ -149,6 +149,18 @@
       "notes": "Zero pay-to-win on truth: LEARNED_STRUCTURAL promotion, conflicts_with_core_facts(), and checkpoint_hash verification must be identical across tiers. Planned compute_gate.py and commitment.py surfaces are not present at the pinned commit."
     },
     {
+      "path": "charters/consensus-invariant.md",
+      "status": "planned",
+      "resileos": [],
+      "notes": "Packet 5 consensus invariant: observation, not authority. Hub, legion, and global promotion thresholds with 30-day recency. No Resileos consensus runtime is present at the pinned commit."
+    },
+    {
+      "path": "charters/anti-gaming.md",
+      "status": "planned",
+      "resileos": [],
+      "notes": "Packet 5 two-layer anti-gaming invariant, Packet 7 numeric gates, and auto-pause circuit breaker: node pause on threshold, global pause only on all-nodes breach, human resume. No Resileos load_shedder contract is present at the pinned commit."
+    },
+    {
       "path": "operations/GS-OPS-001-first-24-hours.md",
       "status": "policy_only",
       "resileos": [],
@@ -389,6 +401,12 @@
       "notes": "guild_id now matches Resileos ^[a-z0-9_]{1,64}$. Resileos has no equivalent local-charter checklist schema at the pinned commit. frame_profile fields are named in persona-store.md but not stored by that path."
     },
     {
+      "path": "schemas/moniker.v1.json",
+      "status": "planned",
+      "resileos": [],
+      "notes": "Per-hub Soul moniker schema: alias ^[a-z0-9_]{2,32}$, moniker_id sha3_256(soul_id + alias)[:12], immutable soul_ref to character_anchor, and per-hub share_individual, share_group, and legion. Resileos has no equivalent moniker schema at the pinned commit."
+    },
+    {
       "path": "schemas/achievements.md",
       "status": "planned",
       "resileos": [
@@ -485,6 +503,12 @@
         "docs/320-titanos/persona-store.md"
       ],
       "notes": "Illustrative Local Guild Charter. guild_id demo matches the underscore identifier rule. No Resileos checklist validator consumes this stub at the pinned commit."
+    },
+    {
+      "path": "examples/moniker-sample.json",
+      "status": "planned",
+      "resileos": [],
+      "notes": "Valid per-hub moniker example against schemas/moniker.v1.json. Alias ash, display_alias Ash, hub titanos_demo. No Resileos moniker validator consumes this example at the pinned commit."
     }
   ]
 }

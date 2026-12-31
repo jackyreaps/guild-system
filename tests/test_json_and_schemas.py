@@ -37,6 +37,7 @@ def test_json_examples_validate_against_schemas() -> None:
     mapping = {
         EXAMPLES_DIR / "attestation-sample.json": ROOT / "schemas" / "attestation.v1.json",
         EXAMPLES_DIR / "merit-candidate-sample.json": ROOT / "schemas" / "merit-candidate.v1.json",
+        EXAMPLES_DIR / "moniker-sample.json": ROOT / "schemas" / "moniker.v1.json",
     }
     json_examples = sorted(EXAMPLES_DIR.glob("*.json"))
     assert json_examples, "expected examples/*.json"
