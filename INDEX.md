@@ -115,7 +115,7 @@ These Markdown schema documents specify contracts that Resileos reads. They are 
 | `examples/attestation-sample.json` | A filled signed attestation for `org:guild:demo` |
 | `examples/merit-candidate-sample.json` | An unsigned merit candidate for `org:guild:demo` |
 | `examples/local-charter-stub.md` | A minimal Local Guild Charter for `org:guild:demo` |
-| `examples/moniker-sample.json` | A per-hub moniker record for alias `ash` on hub `titanos_demo` |
+| `examples/moniker-sample.json` | A per-hub moniker record for alias `ash-smith` on hub `titanos_demo` |
 
 ## External programs of record (not copied into this repo)
 

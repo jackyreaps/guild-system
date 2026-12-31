@@ -37,8 +37,11 @@ def test_moniker_schema_locks_packet5_invariants() -> None:
     properties = MONIKER_SCHEMA["properties"]
     assert properties["moniker_id"]["pattern"] == "^[a-z0-9_]{1,12}$"
     assert "sha3_256(soul_id + alias)[:12]" in properties["moniker_id"]["description"]
-    assert properties["alias"]["pattern"] == "^[a-z0-9_]{2,32}$"
+    assert properties["alias"]["pattern"] == "^[a-z0-9-]{2,32}$"
     assert "Canonical lowercase id" in properties["alias"]["description"]
+    assert "issuer_moniker" in properties["alias"]["description"]
+    assert "beneficiary_moniker" in properties["alias"]["description"]
+    assert 'slug.replace("_", "-")' in properties["alias"]["description"]
     assert "display_alias" not in MONIKER_SCHEMA["required"]
     assert "case-preserving" in properties["display_alias"]["description"]
     assert "character_anchor" in properties["soul_ref"]["description"]
@@ -50,7 +53,7 @@ def test_moniker_schema_locks_packet5_invariants() -> None:
 
 
 def test_moniker_sample_matches_derived_id_and_validates() -> None:
-    derived = hashlib.sha3_256(b"soul_demo" + b"ash").hexdigest()[:12]
+    derived = hashlib.sha3_256(b"soul_demo" + b"ash-smith").hexdigest()[:12]
     assert MONIKER["moniker_id"] == derived
     assert MONIKER["display_alias"] == "Ash"
     assert not _errors(MONIKER_SCHEMA, MONIKER)
@@ -73,9 +76,15 @@ def test_bad_alias_charset_fails() -> None:
     instance["alias"] = "Ash"
     assert _errors(MONIKER_SCHEMA, instance)
 
-    hyphenated = copy.deepcopy(MONIKER)
-    hyphenated["alias"] = "ash-one"
-    assert _errors(MONIKER_SCHEMA, hyphenated)
+    underscored = copy.deepcopy(MONIKER)
+    underscored["alias"] = "ash_smith"
+    assert _errors(MONIKER_SCHEMA, underscored)
+
+
+def test_hyphenated_alias_validates() -> None:
+    instance = copy.deepcopy(MONIKER)
+    instance["alias"] = "ash-one"
+    assert not _errors(MONIKER_SCHEMA, instance)
 
 
 def test_bad_alias_length_fails() -> None:

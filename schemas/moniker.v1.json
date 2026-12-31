@@ -22,8 +22,8 @@
     },
     "alias": {
       "type": "string",
-      "pattern": "^[a-z0-9_]{2,32}$",
-      "description": "Canonical lowercase id for this Soul on this hub. Lowercase letters, digits, and underscores only; 2 to 32 characters."
+      "pattern": "^[a-z0-9-]{2,32}$",
+      "description": "Canonical lowercase id for this Soul on this hub. Matches issuer_moniker/beneficiary_moniker: lowercase letters, digits, and hyphens only; 2 to 32 characters. Bridges should normalize underscores to hyphens (slug.replace(\"_\", \"-\")) before emitting."
     },
     "display_alias": {
       "type": "string",
